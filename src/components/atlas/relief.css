@@ -1,0 +1,118 @@
+.atlas-viewport { position: absolute; inset: 0; }
+.atlas-travel-bridge :is(.relief-scale, .relief-compass, .relief-mode) { visibility: hidden; }
+.relief-stage {
+  position: absolute; inset: 0; overflow: hidden; isolation: isolate; background: #d8e7e6;
+}
+.relief-canvas, .relief-labels { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.relief-canvas { cursor: grab; touch-action: none; }
+.relief-canvas:active { cursor: grabbing; }
+.relief-canvas:focus-visible { outline: 2px solid #595f56; outline-offset: -3px; }
+.relief-labels { pointer-events: none; }
+.relief-labels > * { position: absolute; top: 0; left: 0; white-space: nowrap; }
+.relief-pin {
+  pointer-events: auto; cursor: pointer; border: 1px solid #9da69a; border-radius: 4px;
+  color: #273d38; background: #fffff4f5; font: 600 11px/1.05 'Inter Variable',sans-serif;
+  letter-spacing: .01em; padding: 5px 7px; box-shadow: 0 2px 3px #253c3314; z-index: 3;
+}
+.relief-pin[data-kind="stay"] { color: #fffaf0; background: #394f45; border-color: #35483d; }
+.relief-pin:hover, .relief-pin:focus-visible, .relief-pin[aria-pressed="true"] {
+  outline: 2px solid #8d563b; outline-offset: 2px;
+}
+.relief-dot {
+  width: 9px; height: 9px; border-radius: 50%; background: #bb6646; border: 2px solid #fffbea;
+  box-shadow: 0 0 0 1.1px #855941,0 1px 4px #432b1a40; z-index: 2;
+}
+.relief-dot[data-active="true"] { width: 11px; height: 11px; }
+.relief-leader { height: 1px; background: #485d50; transform-origin: left; z-index: 1; }
+.relief-water-name {
+  color: var(--water-label-color, #577d86); font: italic 16px/1 Georgia,serif; letter-spacing: .1em;
+  text-shadow: 0 1px #ffffff7d;
+}
+.relief-river-name {
+  color: #305f60; font-size: 13px; letter-spacing: .04em;
+  text-shadow: 0 0 3px #f4f9ec, 0 1px 2px #fff;
+}
+.relief-feature-name {
+  color: #2f563d; font: italic 14px/1 Georgia,serif; letter-spacing: .02em;
+  text-shadow: 0 0 3px #fffdef, 0 1px 2px #fffdef;
+}
+.relief-feature-name i, .relief-river-name i {
+  position: absolute; left: 0; top: 0; height: 1px; transform-origin: left;
+  background: #566f50;
+}
+.relief-river-name i { background: #477777; }
+.relief-island-name {
+  color: #435c47; font: 600 9px/1 'Inter Variable',sans-serif; text-transform: uppercase; letter-spacing: .18em;
+  text-shadow: 0 1px 2px #f4f4d8,0 0 4px #f4f4d8;
+}
+.relief-status, .relief-mode {
+  position: absolute; border-radius: 5px; color: #385652; background: #f7f8f0e8; padding: 6px 10px;
+  font: 500 12px/1.4 'Inter Variable', sans-serif;
+}
+.relief-status { top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.relief-status button { cursor: pointer; text-decoration: underline; }
+.relief-mode { bottom: 12px; left: 12px; font-size: 10px; }
+.atlas-map-stage:has(.relief-mode) .atlas-gesture { visibility: hidden; }
+@media (max-width: 500px) {
+  .relief-water-name { font-size: 13px; letter-spacing: .04em; }
+  .relief-island-name { font-size: 8px; }
+}
+.relief-labels > .relief-compass {
+  top: 15px; right: 17px; left: auto; text-align: center; color: #466462;
+  font: 700 10px/1 'Inter Variable',sans-serif; letter-spacing: .08em;
+}
+.relief-compass i { display: block; width: 14px; height: 24px; margin-top: 4px; }
+.relief-compass i::before, .relief-compass i::after { content: ''; display: block; height: 50%; }
+.relief-compass i::before { background: #526e69; clip-path: polygon(50% 0%,80% 100%,20% 100%); }
+.relief-compass i::after { background: #98aaa4; clip-path: polygon(20% 0%,80% 0%,50% 100%); }
+.relief-labels > .relief-scale {
+  top: auto; bottom: 15px; right: 49px; left: auto; border-bottom: 1.5px solid #617874;
+  text-align: center; color: #4d6561; font: 500 9px/1.6 'Inter Variable',sans-serif; font-variant-numeric: tabular-nums;
+}
+.relief-scale::before, .relief-scale::after { content: ''; position: absolute; bottom: 0; height: 3px; background: #617874; width: 1px; }
+.relief-scale::before { left: 0; } .relief-scale::after { right: 0; }
+.relief-labels > .relief-scale[data-mode="magnify"] {
+  bottom: 12px; padding: 3px 7px; border: 0; border-radius: 4px;
+  background: #fafcf3eb; color: #365348; font-size: 10px;
+}
+.relief-scale[data-mode="magnify"]::before, .relief-scale[data-mode="magnify"]::after { content: none; }
+@media (max-width: 380px) {
+  .atlas-map-stage:has(.relief-scale[data-mode="magnify"]) .atlas-gesture { visibility: hidden; }
+}
+.relief-dot { pointer-events: auto; cursor: pointer; }
+.relief-dot::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
+.relief-stage[data-region="tokyo"] { background: #e3e8e4; --water-label-color: #20474b; }
+.relief-stage[data-region="tokyo"] .relief-pin {
+  background: #fffff5ed; border: 1px solid #a9ab91; border-radius: 5px;
+  color: #384436; box-shadow: 0 1px 3px #4b483424; padding: 4px 6px;
+  font-size: 10px; font-weight: 650;
+}
+.relief-stage[data-region="tokyo"] .relief-pin[data-kind="stay"] { color: #fffdf5; background: #445d4e; border-color: #445d4e; }
+.relief-stage[data-region="tokyo"] .relief-pin[data-kind="airport"] { background: #edf4f1; border-color: #8faaa7; color: #345958; }
+.relief-stage[data-region="tokyo"] .relief-pin small { display:block; margin-top: 3px; font-size: 8px; font-weight:500; opacity: .86; }
+.relief-stage[data-region="tokyo"] .relief-leader { background: #737f68; }
+.relief-flat-symbol {
+  padding: 0; border: 0; background-color: transparent; background-repeat: no-repeat; background-size: 300% 300%;
+  pointer-events: auto; cursor: pointer; z-index: 1;
+}
+
+/* Keep the callouts measurable for projection and reachable by keyboard. */
+.relief-stage[data-region="tokyo"] :is(.relief-pin, .relief-leader),
+.relief-stage[data-region="yomase"] :is(.relief-pin, .relief-leader)[data-kind="place"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.relief-stage:is([data-region="tokyo"], [data-region="yomase"]) :is(.relief-pin, .relief-leader)[data-hover="true"],
+.relief-stage:is([data-region="tokyo"], [data-region="yomase"]) .relief-pin:focus-visible {
+  opacity: 1;
+}
+.relief-stage:is([data-region="tokyo"], [data-region="yomase"]) .relief-pin[data-hover="true"],
+.relief-stage:is([data-region="tokyo"], [data-region="yomase"]) .relief-pin:focus-visible {
+  pointer-events: auto;
+}
+@media (hover: none) {
+  .relief-stage:is([data-region="tokyo"], [data-region="yomase"]) .relief-pin[aria-pressed="true"],
+  .relief-stage:is([data-region="tokyo"], [data-region="yomase"]) .relief-leader[data-active="true"] {
+    opacity: 1;
+  }
+}

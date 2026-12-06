@@ -1,12 +1,6 @@
 # Japan ski trip: winter itinerary
 
-Shareable, no-login itinerary for a group winter in Tokyo and Yomase (27 Dec 2026 – 9 Jan 2027). Vite + React + TypeScript + Tailwind + shadcn. Light zinc list. Mobile-first.
-
-**Booked:** Faye + Will flights United **GSCT9K**; ski house **AlpineCottage Ryuo** (Airbnb **HMCZA2Z53J**), 30 Dec 2026–5 Jan 2027.
-
-**Open:** Tokyo lodging both ends, cars / IDPs, other guests’ flights, lifts, monkeys / Shibu, Ghibli if last city is Tokyo 6–8 Jan. The site does not invent holds.
-
-Ghibli Museum Mitaka calendar is published (open 3–9 Jan 2027; closed 27 Dec 2026–2 Jan 2027). Tickets are not on sale.
+Shareable, no-login itinerary for a group winter in Tokyo and Yomase (27 Dec 2026 – 9 Jan 2027). The itinerary opens in List. Select Cards for the full-page diorama. Tokyo pt 1 (`#itinerary/tokyo`), Skiing (`#itinerary/yomase`) and Tokyo pt 2 (`#itinerary/asakusa`) each have a map and cards for transit, accommodation and activity bookings. On phones, open Trip details at the bottom of the map. Select a location in a card, on the diorama or in the map picker to frame its model. Switching between Tokyo and the ski arc traces the journey between stays on Japan’s terrain, then lands on the local diorama. The map picker also opens the full Japan overview. Zoom reaches the 1 km map scale, then magnifies the existing diorama. Drag to orbit or use the reset control to return to the overview.
 
 ## Run locally
 
@@ -22,9 +16,13 @@ npm run build    # production build
 npm run preview  # serve the built files
 ```
 
-## Edit the trip (this is the only source of facts)
+## Edit the trip and terrain
 
-Change **`src/data/trip.json`**, **`src/data/budget.json`**, **`src/data/lodging-cards.json`**, and **`src/data/flights-scenarios.json`**. The UI imports those files and does not invent dates, prices, or venues.
+The itinerary uses `src/data/days.ts` for days and `src/data/stays.ts` for booked stays and approximate lodging coordinates. `src/lib/atlas.ts` adds geographic context and official links for landmarks. The other trip, budget, lodging comparison, and flight planning data are in `src/data/`.
+
+The map serves its terrain from `public/atlas-data/`. To refresh the bundled data, run `uv run scripts/build-atlas-data.py`. The grids use [GSI elevation tiles](https://maps.gsi.go.jp/development/ichiran.html#dem). Roads, water, and selected building footprints come from [GSI vector maps](https://maps.gsi.go.jp/vector/). Tokyo park boundaries come from [Tokyo Metropolitan Government Green Open Data](https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d2000000024) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The city diorama exaggerates relief and landmark sizes for legibility. Each landmark keeps the same model, position and proportions throughout the zoom. The two stay models represent approximate neighborhood locations.
+
+To refresh the Tokyo key after editing an overview miniature, use the console command in `scripts/render-tokyo-symbols.ts` on the local Vite dev server. Save the generated WebP in `public/atlas-data/`.
 
 Hash tabs: `#itinerary` (default), `#lodging`, `#planning`, `#budget`, `#flights`.
 
@@ -54,6 +52,5 @@ If the repository is ever renamed, change the `base` path in `vite.config.ts` to
 ## What this site is not
 
 - Not a booking engine and not a login app.
-- Not a claim that Ghibli January 2027 tickets exist.
 - Not a changelog of cancelled houses.
 - Schneider is closed through December 2027 and is not shown as bookable.

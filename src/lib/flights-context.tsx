@@ -13,7 +13,8 @@ export function FlightsProvider({ children }: { children: React.ReactNode }) {
 
   const reload = useCallback(async () => {
     const response = await fetch('/api/flights')
-    if (!response.ok) return
+    // Static hosts serve the app shell when the optional flights API is absent.
+    if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return
     const data = (await response.json()) as { flights?: FlightEntry[] }
     if (Array.isArray(data.flights) && data.flights.length > 0) {
       setFlights(data.flights)
@@ -21,7 +22,7 @@ export function FlightsProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   useEffect(() => {
-    void reload()
+    void reload().catch(() => { /* Keep the seeded flights when the API is offline. */ })
   }, [reload])
 
   const value = useMemo(() => ({ flights, reload }), [flights, reload])

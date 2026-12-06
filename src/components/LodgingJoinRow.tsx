@@ -20,7 +20,7 @@ export function LodgingJoinRow({
       className="mt-2 flex items-center gap-2.5 rounded-lg border border-zinc-200 bg-zinc-50/80 px-2 py-1.5 hover:bg-zinc-50"
     >
       <img
-        src={stay.photo}
+        src={import.meta.env.BASE_URL + stay.photo.replace(/^\//, '')}
         alt=""
         className="h-10 w-10 shrink-0 rounded-md object-cover"
         style={{ objectPosition: stay.photoPos }}
