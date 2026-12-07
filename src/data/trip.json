@@ -645,19 +645,19 @@
       "id": "tokyo-lodging",
       "status": "open",
       "title": "Tokyo lodging both ends",
-      "detail": "Booked. Sumida house 27–30 Dec and KOKORO INN in Asakusa 5–9 Jan. Join links are on the Lodging tab."
+      "detail": "Booked. Sumida house 27–30 Dec (8 adults) and KOKORO INN in Asakusa 5–9 Jan (8 adults). The night of 2 Jan is Shiroganeya and Shibu Hotel in Shibu Onsen. Join links for the Airbnb stays are on the Lodging tab."
     },
     {
       "id": "cars",
-      "status": "open",
+      "status": "locked",
       "title": "Cars and IDPs",
-      "detail": "1–2× 4WD with studless tires required for this base. Host parking free for 3 vehicles. IDP: 1949 Geneva Convention (AAA). Not booked."
+      "detail": "J-Net car booked through Tabirai. Pick up Dec 30 at 14:30 and return Jan 5 at 12:30 at Nagano Station East Exit. 4WD with snow tires, 3 passengers, ¥113,300 paid at the counter. Every driver needs a US driver's license, a 1949 Geneva International Driving Permit, and a passport."
     },
     {
       "id": "ghibli",
       "status": "locked",
       "title": "Ghibli Museum Mitaka: booked 6 Jan",
-      "detail": "Booked for Wed 6 Jan 2027 via GetYourGuide, run by Yummy Guide. English-speaking guide, about 1.5 hours, then free time. 9 adults. Entry time TBD (possible slots 10:00–16:00 JST). Meet outside the museum, 1-1-83 Shimorenjaku, Mitaka. Night at KOKORO INN, Asakusa. No confirmation code on this page."
+      "detail": "Booked for Wed 6 Jan 2027 via GetYourGuide, run by Yummy Guide. English-speaking guide, about 1.5 hours, then free time. 9 adults. Entry time TBD. Meet outside the museum entrance. The guide hands out tickets there. Bring a passport. Night at KOKORO INN, Asakusa."
     },
     {
       "id": "headcount-airport-gear",
@@ -890,12 +890,11 @@
       "id": "monkeys",
       "group": "nozawa",
       "title": "Snow monkeys",
-      "status": "open",
-      "when": "2 Jan · rest day",
-      "detail": "Drive from Yomase. Not booked.",
+      "status": "locked",
+      "when": "3 Jan",
+      "detail": "Jigokudani Snow Monkey Park. 10 adult web tickets booked, ¥8,800 total. Tickets are in Faye's email. Go straight to the entrance gate. Open 9am to 4pm. Arrive by 3:30pm. About a 30-minute walk in the snow from the parking area.",
       "lines": [
-        "Park gate Adult 18+ ~$5 (¥800).",
-        "Pair with Shibu / Yudanaka onsen."
+        "¥880 each."
       ],
       "links": [
         {
@@ -907,10 +906,10 @@
     {
       "id": "shibu",
       "group": "nozawa",
-      "title": "Shibu / Yudanaka onsen",
-      "status": "open",
-      "when": "2 Jan with monkeys, or another rest window",
-      "detail": "Onsen towns near Jigokudani. Cars from Yomase. Not booked.",
+      "title": "Shibu Onsen night",
+      "status": "locked",
+      "when": "2 Jan night, checkout 3 Jan",
+      "detail": "Shiroganeya for 8 adults, dinner and breakfast, ¥148,000 paid at the inn. Shibu Hotel for 2 guests, room only, ¥77,000 paid at the hotel. The group arrives in 2 cars.",
       "lines": [],
       "links": []
     },
@@ -918,10 +917,10 @@
       "id": "cars",
       "group": "nozawa",
       "title": "Cars · IDPs",
-      "status": "open",
-      "detail": "Required for this base. 1–2× 4WD studless. Host parking free for 3 vehicles. IDP: 1949 Geneva Convention (AAA). Not booked.",
+      "status": "locked",
+      "detail": "J-Net car booked through Tabirai. 4WD with snow tires, 3 passengers, ¥113,300 paid at the counter. Every driver needs a US driver's license, a 1949 Geneva International Driving Permit, and a passport.",
       "lines": [
-        "Working two-car estimate ¥232,100 / $1,457. Pickup Toyota Nagano shop. Not a hold."
+        "Pick up Dec 30 at 14:30 and return Jan 5 at 12:30, Nagano Station East Exit."
       ],
       "links": []
     },
@@ -1093,7 +1092,7 @@
     },
     "train": {
       "status": "open",
-      "text": "Trains are a future option: no seats held. Hakutaka stops at Iiyama; Kagayaki skips it. Ski-week logistics are cars, not a village van.",
+      "text": "Dec 30 is booked: Asama 639 (Tokyo 12:32, Nagano 14:08, 3 adults, ¥25,950) and Asama 457 (Tokyo 12:52, Nagano 14:30, 2 adults, ¥17,300). Jan 5 is booked: Kagayaki 530 (Nagano 12:58, Tokyo 14:20, 5 adults, ¥43,250). Each rider links a transit IC card before boarding.",
       "links": [
         {
           "label": "JR-EAST Train Reservation",
@@ -1103,7 +1102,7 @@
     },
     "transfer": {
       "status": "open",
-      "text": "Cars required for the Yomase / Ryuo base. 1–2× 4WD studless. IDP: 1949 Geneva Convention. Host parking free for 3 vehicles. Not booked.",
+      "text": "J-Net rental car is booked through Tabirai. Pick up Dec 30 at 14:30 and return Jan 5 at 12:30, both at the Nagano Station East Exit shop. 4WD Impreza or Raize (J5 class) with snow tires, 3 passengers, ¥113,300 paid at the counter. Every driver needs a US driver's license, a 1949 Geneva International Driving Permit, and a passport.",
       "links": []
     }
   },

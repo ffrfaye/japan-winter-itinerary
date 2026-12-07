@@ -1,3 +1,4 @@
+import { shibuHotel, shiroganeya, yen } from '@/data/bookings'
 import { stayOrder, stays, type StayId } from '@/data/stays'
 import { Button } from '@/components/ui/button'
 
@@ -7,7 +8,7 @@ export function LodgingPage() {
       <div className="mb-5 rounded-xl border border-zinc-200 bg-white px-3 pt-3.5 pb-4 shadow-sm">
         <div className="mb-3 flex items-center justify-between px-1">
           <p className="text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
-            Three stays
+            Booked stays
           </p>
           <p className="text-[11px] font-medium text-zinc-500">13 nights · booked</p>
         </div>
@@ -48,8 +49,59 @@ export function LodgingPage() {
         {stayOrder.map((id) => (
           <StayCard key={id} id={id} />
         ))}
+        <OnsenCard
+          name={`${shiroganeya.name} (${shiroganeya.nameJp})`}
+          area={shiroganeya.area}
+          dates={shiroganeya.dates}
+          line={`${shiroganeya.guests} · ${shiroganeya.rooms} · ${shiroganeya.meals}`}
+          times={`Check-in ${shiroganeya.checkIn} · Dinner ${shiroganeya.dinner}`}
+          pay={`${yen(shiroganeya.yen)} ${shiroganeya.pay.toLowerCase()} · ${yen(shiroganeya.each)} each. ${shiroganeya.cars}`}
+        />
+        <OnsenCard
+          name={`${shibuHotel.name} (${shibuHotel.nameJp})`}
+          area={shibuHotel.area}
+          dates={shibuHotel.dates}
+          line={`${shibuHotel.guests} · ${shibuHotel.rooms}`}
+          times={`Check-in ${shibuHotel.checkIn} · Check-out ${shibuHotel.checkOut} · 1 night`}
+          pay={`${yen(shibuHotel.yen)} ${shibuHotel.pay.toLowerCase()} · ${yen(shibuHotel.each)} each.`}
+        />
       </div>
     </div>
+  )
+}
+
+function OnsenCard({
+  name,
+  area,
+  dates,
+  line,
+  times,
+  pay,
+}: {
+  name: string
+  area: string
+  dates: string
+  line: string
+  times: string
+  pay: string
+}) {
+  return (
+    <article className="overflow-hidden rounded-xl border border-zinc-200 bg-white px-4 pt-3.5 pb-4 shadow-sm">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="inline-flex rounded-md bg-zinc-950 px-1.5 py-px text-[10px] font-medium text-white">
+          Booked
+        </span>
+        <span className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 px-1.5 py-px text-[10px] font-medium text-zinc-600">
+          Shibu Onsen
+        </span>
+      </div>
+      <h2 className="mt-2 text-[16px] leading-snug font-semibold tracking-tight">{name}</h2>
+      <p className="mt-3 text-[13px] font-medium text-zinc-950">{dates}</p>
+      <p className="mt-0.5 text-[13px] leading-snug text-zinc-500">{times}</p>
+      <p className="mt-1.5 text-[13px] leading-snug text-zinc-500">{area}</p>
+      <p className="mt-1 text-[13px] text-zinc-500">{line}</p>
+      <p className="mt-1 text-[13px] text-zinc-500">{pay}</p>
+    </article>
   )
 }
 

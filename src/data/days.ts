@@ -1,3 +1,12 @@
+import {
+  rentalCar,
+  returnTrain,
+  shibuHotel,
+  shinkansen,
+  shiroganeya,
+  snowMonkeys,
+  yen,
+} from '@/data/bookings'
 import type { StayId } from '@/data/stays'
 import type { MapFocus } from '@/lib/map-focus'
 
@@ -20,6 +29,7 @@ export type ItineraryDay = {
   logistics: string[]
   fun: string[]
   lodging: LodgingStop[]
+  infoRows?: { title: string; detail: string }[]
   mapFocus: MapFocus
   stayId: string
   stayLabel: string
@@ -103,15 +113,24 @@ export const itineraryDays: ItineraryDay[] = [
     kinds: ['Travel'],
     title: 'Train to the ski house',
     summary:
-      'Check out of Sumida by 10am. Train to the Nagano / Yudanaka area. Check in to the ski house after 3pm.',
+      'Check out of Sumida by 10am. Booked shinkansen Tokyo to Nagano, then the J-Net car at 14:30. Check in to the ski house after 3pm.',
     logistics: [
-      'Hakutaka Tokyo / Ueno → Iiyama or Nagano.',
-      'Last mile to the Yomase house is open, not a locked transfer.',
-    ],
-    fun: [
-      'House settle. Short Yudanaka / Shibu walk or day-use onsen if energy allows.',
+      shinkansen.icCard,
+      `${rentalCar.vehicle}. ${rentalCar.passengers} passengers. ${yen(rentalCar.yen)} paid at the counter. Booked through ${rentalCar.bookedThrough}. Free cancellation until ${rentalCar.cancelBy}.`,
+      rentalCar.drivers,
       'Full group skips Fukuoka this day.',
     ],
+    infoRows: [
+      ...shinkansen.trains.map((train) => ({
+        title: train.name,
+        detail: `${train.detail} ${yen(train.yen)}.`,
+      })),
+      {
+        title: `${rentalCar.company} rental car`,
+        detail: `Pick up ${rentalCar.pickup} at ${rentalCar.shop}. Return ${rentalCar.dropoff} at the same shop.`,
+      },
+    ],
+    fun: ['House settle after check-in.'],
     lodging: [
       { stayId: 'sumida', action: 'Check out', when: 'By 10am' },
       { stayId: 'ski', action: 'Check in', when: 'After 3pm' },
@@ -172,23 +191,29 @@ export const itineraryDays: ItineraryDay[] = [
     dayNumber: 7,
     city: 'Yamanouchi',
     kinds: [],
-    title: 'Snow monkeys · rest day',
-    summary: 'Rest day. Jigokudani snow monkey park, close to Yamanouchi.',
-    logistics: ['Confirm tickets and parking. Icy trail, so wear winter boots.'],
-    fun: [
-      'Jigokudani snow monkeys in the morning.',
-      'Optional Shibu Onsen stroll or day bath.',
+    title: 'Shibu Onsen night',
+    summary:
+      'Night in Shibu Onsen. Shiroganeya for 8 adults, with dinner and breakfast. Shibu Hotel for 2 guests, room only. The group arrives in 2 cars.',
+    logistics: [
+      `${shiroganeya.name} (${shiroganeya.nameJp}): ${shiroganeya.rooms}. ${shiroganeya.meals}. Check-in ${shiroganeya.checkIn}, dinner ${shiroganeya.dinner}. ${yen(shiroganeya.yen)} ${shiroganeya.pay.toLowerCase()}.`,
+      `${shibuHotel.name} (${shibuHotel.nameJp}): ${shibuHotel.rooms}. Check-in ${shibuHotel.checkIn}, checkout ${shibuHotel.checkOut}. ${yen(shibuHotel.yen)} ${shibuHotel.pay.toLowerCase()}.`,
     ],
+    infoRows: [
+      {
+        title: `${shiroganeya.name} (${shiroganeya.nameJp})`,
+        detail: `${shiroganeya.guests} · ${shiroganeya.rooms} · check-in ${shiroganeya.checkIn} · ${yen(shiroganeya.yen)} ${shiroganeya.pay.toLowerCase()}`,
+      },
+      {
+        title: `${shibuHotel.name} (${shibuHotel.nameJp})`,
+        detail: `${shibuHotel.guests} · ${shibuHotel.rooms} · check-in ${shibuHotel.checkIn}, checkout ${shibuHotel.checkOut} · ${yen(shibuHotel.yen)} ${shibuHotel.pay.toLowerCase()}`,
+      },
+    ],
+    fun: ['This is one night away from the ski house.'],
     lodging: [],
-    mapFocus: 'Jigokudani',
+    mapFocus: 'Yamanouchi',
     stayId: 'yamanouchi',
     stayLabel: skiWeek,
     jumpLabel: 'Sat 2',
-    photo: {
-      src: '/snow-monkeys.jpg',
-      alt: 'Jigokudani snow monkeys',
-      caption: 'Jigokudani snow monkeys',
-    },
   },
   {
     id: '2027-01-03',
@@ -197,13 +222,28 @@ export const itineraryDays: ItineraryDay[] = [
     short: '3 Jan',
     dayNumber: 8,
     city: 'Yamanouchi',
-    kinds: ['Ski'],
-    title: 'Ski Shiga or Madarao',
-    summary: 'Ski deeper Shiga if weather is okay, or Madarao.',
-    logistics: [],
-    fun: ['Deeper Shiga (Takamagahara / Yokoteyama if weather is OK) or Madarao.'],
+    kinds: [],
+    title: 'Snow monkeys',
+    summary: `${snowMonkeys.name}. ${snowMonkeys.tickets} booked, ${yen(snowMonkeys.yen)} total. ${snowMonkeys.hours}`,
+    logistics: [
+      snowMonkeys.ticketsNote,
+      snowMonkeys.walk,
+      `${shibuHotel.name} checkout is ${shibuHotel.checkOut}. ${shiroganeya.name} includes breakfast.`,
+    ],
+    infoRows: [
+      {
+        title: snowMonkeys.name,
+        detail: `${snowMonkeys.tickets} · ${yen(snowMonkeys.yen)} total · ${snowMonkeys.hours}`,
+      },
+    ],
+    fun: [snowMonkeys.walk],
     lodging: [],
-    mapFocus: 'Yamanouchi',
+    mapFocus: 'Jigokudani',
+    photo: {
+      src: '/snow-monkeys.jpg',
+      alt: 'Jigokudani snow monkeys',
+      caption: 'Jigokudani snow monkeys',
+    },
     stayId: 'yamanouchi',
     stayLabel: skiWeek,
     jumpLabel: 'Sun 3',
@@ -238,13 +278,22 @@ export const itineraryDays: ItineraryDay[] = [
     kinds: [],
     title: 'Open day',
     summary:
-      'Check out of the ski house by 10am. Midday train back. Check in to KOKORO INN after 4pm.',
+      'Check out of the ski house by 10am. Return the J-Net car at 12:30, then Kagayaki 530 to Tokyo. Check in to KOKORO INN after 4pm.',
     logistics: [
-      'Optional short ski in the morning only if timing allows, which is unlikely for the full group.',
+      `Return the ${rentalCar.company} car at ${rentalCar.dropoff} at ${rentalCar.shop}.`,
+      shinkansen.icCard,
     ],
-    fun: [
-      'On Tuesday, do not assume Ghibli is open. January 2027 open days are unpublished.',
+    infoRows: [
+      {
+        title: 'Return the rental car',
+        detail: `${rentalCar.dropoff} at ${rentalCar.shop}.`,
+      },
+      {
+        title: returnTrain.name,
+        detail: `${returnTrain.detail} ${yen(returnTrain.yen)}.`,
+      },
     ],
+    fun: [],
     lodging: [
       { stayId: 'ski', action: 'Check out', when: 'By 10am' },
       { stayId: 'kokoro', action: 'Check in', when: 'After 4pm' },
@@ -270,7 +319,7 @@ export const itineraryDays: ItineraryDay[] = [
       'Asakusa to Mitaka by train is about 1 hour: JR Chuo line to Mitaka, then about a 15 min walk along Tamagawa Josui, or the community bus.',
       'Meet outside the museum entrance, 1-1-83 Shimorenjaku, Mitaka, Tokyo 181-0013. No pickup. The tour ends at the museum.',
       'Entry time is TBD, set by Yummy Guide. Possible slots are 10:00, 11:00, 12:00, 13:00, 14:00, 15:00, or 16:00 JST. They message the meeting time once it is confirmed.',
-      'Bring a passport or ID matching the booking name, comfy shoes, and cash plus a card. The GetYourGuide QR is not the museum ticket; the guide hands out tickets at the meeting point.',
+      'The guide hands out tickets at the meeting point outside the entrance. Bring a passport or ID matching the booking name, comfy shoes, and cash plus a card.',
       'No food, drinks, or photos inside the museum.',
     ],
     fun: [

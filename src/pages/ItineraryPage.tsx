@@ -47,6 +47,20 @@ export function ItineraryPage({ mode, onModeChange }: {
   )
 }
 
+function InfoRows({ rows }: { rows?: { title: string; detail: string }[] }) {
+  if (!rows?.length) return null
+  return (
+    <div className="mt-2 space-y-1.5">
+      {rows.map((row) => (
+        <div key={row.title} className="rounded-lg border border-zinc-200 bg-zinc-50/80 px-2.5 py-1.5">
+          <p className="text-[12px] font-medium text-zinc-950">{row.title}</p>
+          <p className="text-[11px] leading-snug text-zinc-500">{row.detail}</p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function CityChip({ city }: { city: string }) {
   return (
     <span className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 px-1.5 py-px text-[10px] font-medium text-zinc-600">
@@ -107,6 +121,7 @@ function DayRow({ day }: { day: ItineraryDay }) {
         <p className="mt-0.5 text-sm font-medium text-zinc-950">{day.title}</p>
         <p className="mt-0.5 text-[13px] leading-snug text-zinc-500">{day.summary}</p>
         <FlightDayLine dayId={day.id} flights={flights} />
+        <InfoRows rows={day.infoRows} />
         {day.lodging.length > 0 ? (
           <div className="mt-1">
             {day.lodging.map((stop) => (
