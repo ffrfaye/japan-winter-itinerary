@@ -2,6 +2,93 @@ export function yen(amount: number) {
   return `¥${amount.toLocaleString('en-US')}`
 }
 
+export type PublicLink = { label: string; href: string }
+
+export function mapSearch(query: string) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+}
+
+export const publicLinks = {
+  ekiNet: {
+    label: 'Eki-net boarding and IC card guide',
+    href: 'https://www.eki-net.com/top/tr/guide/receive_geton/',
+  },
+  tokyoStation: {
+    label: 'Tokyo Station on Google Maps',
+    href: mapSearch('Tokyo Station'),
+  },
+  naganoStation: {
+    label: 'Nagano Station on Google Maps',
+    href: mapSearch('Nagano Station'),
+  },
+  jnet: {
+    label: 'J-Net Nagano Station East Exit on Google Maps',
+    href: mapSearch('J-Net 長野市七瀬3番地13'),
+  },
+  shiroganeyaSite: {
+    label: 'Shiroganeya official site',
+    href: 'https://shirokaneya.com/',
+  },
+  shiroganeyaMap: {
+    label: 'Shiroganeya on Google Maps',
+    href: mapSearch('渋白銀屋旅館 山ノ内町平穏2054'),
+  },
+  shibuHotelSite: {
+    label: 'Shibu Hotel official site',
+    href: 'https://www.shibuhotel.com/',
+  },
+  shibuHotelMap: {
+    label: 'Shibu Hotel on Google Maps',
+    href: mapSearch('渋ホテル 山ノ内町平穏2173'),
+  },
+  webket: {
+    label: 'Snow monkey tickets on Webket',
+    href: 'https://webket.jp/pc/ticket/index?fc=00480&ac=8001',
+  },
+  monkeysSite: {
+    label: 'Jigokudani Yaen-koen official site',
+    href: 'https://en.jigokudani-yaenkoen.co.jp/',
+  },
+  monkeysParking: {
+    label: 'Kanbayashi parking and trailhead on Google Maps',
+    href: mapSearch('上林温泉 スノーモンキーパーク駐車場'),
+  },
+  ghibliSite: {
+    label: 'Ghibli Museum official site',
+    href: 'https://www.ghibli-museum.jp/en/',
+  },
+  ghibliMap: {
+    label: 'Ghibli Museum entrance on Google Maps',
+    href: mapSearch('Ghibli Museum 1-1-83 Shimorenjaku Mitaka'),
+  },
+  sumidaMap: {
+    label: 'Sumida house on Google Maps',
+    href: mapSearch('35.72433,139.81932'),
+  },
+  skiMap: {
+    label: 'Alpine Cottage on Google Maps',
+    href: mapSearch('36.78421,138.4342'),
+  },
+  kokoroMap: {
+    label: 'KOKORO INN on Google Maps',
+    href: mapSearch('35.7176,139.79756'),
+  },
+  ryuooMap: {
+    label: 'Ryuoo Ski Park on Google Maps',
+    href: mapSearch('Ryuoo Ski Park'),
+  },
+  shigaMap: {
+    label: 'Shiga Kogen on Google Maps',
+    href: mapSearch('Shiga Kogen Ski Resort'),
+  },
+} as const satisfies Record<string, PublicLink>
+
+export const stayMapLink = {
+  sumida: publicLinks.sumidaMap,
+  ski: publicLinks.skiMap,
+  kokoro: publicLinks.kokoroMap,
+} as const
+
 export const shinkansen = {
   icCard:
     'E-tickets: each rider must link a transit IC card (Suica or similar) to the reservation before boarding.',

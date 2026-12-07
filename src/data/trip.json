@@ -753,18 +753,18 @@
         "Possible entry slots: 10:00, 11:00, 12:00, 13:00, 14:00, 15:00, or 16:00 JST. They message the meeting time once confirmed.",
         "Meet outside the museum entrance, 1-1-83 Shimorenjaku, Mitaka, Tokyo 181-0013. No pickup. The tour ends at the museum.",
         "Asakusa to Mitaka by train is about 1 hour: JR Chuo line to Mitaka, then about a 15 min walk along Tamagawa Josui, or the community bus.",
-        "Bring a passport or ID matching the booking name, comfy shoes, and cash plus a card. The GetYourGuide QR is not the museum ticket; the guide hands out tickets at the meeting point.",
+        "The guide hands out tickets at the meeting point outside the entrance. Bring a passport or ID matching the booking name, comfy shoes, and cash plus a card.",
         "No food, drinks, or photos inside the museum.",
         "This is Mitaka, not Ghibli Park (Aichi)."
       ],
       "links": [
         {
-          "label": "Official tickets & calendar",
-          "url": "https://www.ghibli-museum.jp/en/tickets/"
+          "label": "Ghibli Museum official site",
+          "url": "https://www.ghibli-museum.jp/en/"
         },
         {
-          "label": "Lawson Ticket (l-tike via official English page)",
-          "url": "https://www.ghibli-museum.jp/en/tickets/"
+          "label": "Ghibli Museum entrance on Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ghibli%20Museum%201-1-83%20Shimorenjaku%20Mitaka"
         }
       ]
     },
@@ -898,8 +898,16 @@
       ],
       "links": [
         {
-          "label": "Park guide",
-          "url": "https://en.jigokudani-yaenkoen.co.jp/guide/"
+          "label": "Snow monkey tickets on Webket",
+          "url": "https://webket.jp/pc/ticket/index?fc=00480&ac=8001"
+        },
+        {
+          "label": "Jigokudani Yaen-koen official site",
+          "url": "https://en.jigokudani-yaenkoen.co.jp/"
+        },
+        {
+          "label": "Kanbayashi parking and trailhead on Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8A%E6%9E%97%E6%B8%A9%E6%B3%89%20%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%A2%E3%83%B3%E3%82%AD%E3%83%BC%E3%83%91%E3%83%BC%E3%82%AF%E9%A7%90%E8%BB%8A%E5%A0%B4"
         }
       ]
     },
@@ -911,7 +919,24 @@
       "when": "2 Jan night, checkout 3 Jan",
       "detail": "Shiroganeya for 8 adults, dinner and breakfast, ¥148,000 paid at the inn. Shibu Hotel for 2 guests, room only, ¥77,000 paid at the hotel. The group arrives in 2 cars.",
       "lines": [],
-      "links": []
+      "links": [
+        {
+          "label": "Shiroganeya official site",
+          "url": "https://shirokaneya.com/"
+        },
+        {
+          "label": "Shiroganeya on Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E7%99%BD%E9%8A%80%E5%B1%8B%E6%97%85%E9%A4%A8%20%E5%B1%B1%E3%83%8E%E5%86%85%E7%94%BA%E5%B9%B3%E7%A9%8F2054"
+        },
+        {
+          "label": "Shibu Hotel official site",
+          "url": "https://www.shibuhotel.com/"
+        },
+        {
+          "label": "Shibu Hotel on Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E3%83%9B%E3%83%86%E3%83%AB%20%E5%B1%B1%E3%83%8E%E5%86%85%E7%94%BA%E5%B9%B3%E7%A9%8F2173"
+        }
+      ]
     },
     {
       "id": "cars",
@@ -922,7 +947,12 @@
       "lines": [
         "Pick up Dec 30 at 14:30 and return Jan 5 at 12:30, Nagano Station East Exit."
       ],
-      "links": []
+      "links": [
+        {
+          "label": "J-Net Nagano Station East Exit on Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=J-Net%20%E9%95%B7%E9%87%8E%E5%B8%82%E4%B8%83%E7%80%AC3%E7%95%AA%E5%9C%B013"
+        }
+      ]
     },
     {
       "id": "disney-usj",

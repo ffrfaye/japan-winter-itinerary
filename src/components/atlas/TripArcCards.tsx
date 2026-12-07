@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { ArrowUpRight, BedDouble, ChevronDown, MapPin, PlaneLanding, PlaneTakeoff, Ticket, TrainFront, type LucideIcon } from 'lucide-react'
-import { rentalCar, returnTrain, shinkansen, yen } from '@/data/bookings'
+import { BookingLinks } from '@/components/BookingLink'
+import { publicLinks, rentalCar, returnTrain, shinkansen, yen } from '@/data/bookings'
 import { stays, type StayId } from '@/data/stays'
 import { atlasStops } from '@/lib/atlas'
 import { formatFlightDate, landsInJapan, peopleLabel, tripStart, type FlightEntry } from '@/lib/flight-record'
@@ -109,15 +110,18 @@ function Transit({ arc, ...actions }: Props) {
           </p>
         ))}
         <p className={detailClass}>{shinkansen.icCard}</p>
+        <BookingLinks links={[publicLinks.ekiNet, publicLinks.tokyoStation]} />
         <p className={detailClass}>
           {rentalCar.company} pickup {rentalCar.pickup} at Nagano Station East Exit. {yen(rentalCar.yen)} paid at the counter.
         </p>
+        <BookingLinks links={[publicLinks.jnet]} />
       </div>}
       {arc === 'kokoro' && <div className="space-y-1.5">
         <p className={titleClass}>{returnTrain.name}, Jan 5. Booked.</p>
         <p className={detailClass}>{returnTrain.detail} {yen(returnTrain.yen)}.</p>
         <p className={detailClass}>After the {rentalCar.dropoff} car return at Nagano Station East Exit.</p>
         <p className={detailClass}>{shinkansen.icCard}</p>
+        <BookingLinks links={[publicLinks.ekiNet, publicLinks.naganoStation]} />
       </div>}
       {events.length > 0 ? (
         <ul className="divide-y divide-zinc-300/50">

@@ -1,4 +1,5 @@
-import { shibuHotel, shiroganeya, yen } from '@/data/bookings'
+import { BookingLinks } from '@/components/BookingLink'
+import { publicLinks, shibuHotel, shiroganeya, stayMapLink, yen } from '@/data/bookings'
 import { stayOrder, stays, type StayId } from '@/data/stays'
 import { Button } from '@/components/ui/button'
 
@@ -56,6 +57,7 @@ export function LodgingPage() {
           line={`${shiroganeya.guests} · ${shiroganeya.rooms} · ${shiroganeya.meals}`}
           times={`Check-in ${shiroganeya.checkIn} · Dinner ${shiroganeya.dinner}`}
           pay={`${yen(shiroganeya.yen)} ${shiroganeya.pay.toLowerCase()} · ${yen(shiroganeya.each)} each. ${shiroganeya.cars}`}
+          links={[publicLinks.shiroganeyaSite, publicLinks.shiroganeyaMap]}
         />
         <OnsenCard
           name={`${shibuHotel.name} (${shibuHotel.nameJp})`}
@@ -64,6 +66,7 @@ export function LodgingPage() {
           line={`${shibuHotel.guests} · ${shibuHotel.rooms}`}
           times={`Check-in ${shibuHotel.checkIn} · Check-out ${shibuHotel.checkOut} · 1 night`}
           pay={`${yen(shibuHotel.yen)} ${shibuHotel.pay.toLowerCase()} · ${yen(shibuHotel.each)} each.`}
+          links={[publicLinks.shibuHotelSite, publicLinks.shibuHotelMap]}
         />
       </div>
     </div>
@@ -77,6 +80,7 @@ function OnsenCard({
   line,
   times,
   pay,
+  links,
 }: {
   name: string
   area: string
@@ -84,6 +88,7 @@ function OnsenCard({
   line: string
   times: string
   pay: string
+  links: { label: string; href: string }[]
 }) {
   return (
     <article className="overflow-hidden rounded-xl border border-zinc-200 bg-white px-4 pt-3.5 pb-4 shadow-sm">
@@ -101,6 +106,7 @@ function OnsenCard({
       <p className="mt-1.5 text-[13px] leading-snug text-zinc-500">{area}</p>
       <p className="mt-1 text-[13px] text-zinc-500">{line}</p>
       <p className="mt-1 text-[13px] text-zinc-500">{pay}</p>
+      <BookingLinks links={links} />
     </article>
   )
 }
@@ -149,6 +155,7 @@ function StayCard({ id }: { id: StayId }) {
             Join this trip on Airbnb
           </a>
         </Button>
+        <BookingLinks links={[stayMapLink[id]]} />
         <p className="mt-3 text-center">
           <a
             href={stay.listing}

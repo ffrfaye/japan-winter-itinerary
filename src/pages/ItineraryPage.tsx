@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { BookingLinks } from '@/components/BookingLink'
 import { DayJump } from '@/components/DayJump'
 import { TripAtlas } from '@/components/atlas/TripAtlas'
 import { FlightDayLine } from '@/components/FlightDayLine'
 import { LodgingJoinRow } from '@/components/LodgingJoinRow'
 import { useFlights } from '@/lib/flights-context'
+import { stayMapLink } from '@/data/bookings'
 import { earlyArrivals, formatFlightDate, peopleLabel } from '@/lib/flight-record'
 import { ViewToggle } from '@/components/ViewToggle'
 import { atlasStops } from '@/lib/atlas'
@@ -47,7 +49,7 @@ export function ItineraryPage({ mode, onModeChange }: {
   )
 }
 
-function InfoRows({ rows }: { rows?: { title: string; detail: string }[] }) {
+function InfoRows({ rows }: { rows?: ItineraryDay['infoRows'] }) {
   if (!rows?.length) return null
   return (
     <div className="mt-2 space-y-1.5">
@@ -55,6 +57,7 @@ function InfoRows({ rows }: { rows?: { title: string; detail: string }[] }) {
         <div key={row.title} className="rounded-lg border border-zinc-200 bg-zinc-50/80 px-2.5 py-1.5">
           <p className="text-[12px] font-medium text-zinc-950">{row.title}</p>
           <p className="text-[11px] leading-snug text-zinc-500">{row.detail}</p>
+          <BookingLinks links={row.links} />
         </div>
       ))}
     </div>
@@ -125,12 +128,14 @@ function DayRow({ day }: { day: ItineraryDay }) {
         {day.lodging.length > 0 ? (
           <div className="mt-1">
             {day.lodging.map((stop) => (
-              <LodgingJoinRow
-                key={`${stop.stayId}-${stop.action}`}
-                stayId={stop.stayId}
-                action={stop.action}
-                when={stop.when}
-              />
+              <div key={`${stop.stayId}-${stop.action}`}>
+                <LodgingJoinRow
+                  stayId={stop.stayId}
+                  action={stop.action}
+                  when={stop.when}
+                />
+                <BookingLinks links={[stayMapLink[stop.stayId]]} />
+              </div>
             ))}
           </div>
         ) : null}

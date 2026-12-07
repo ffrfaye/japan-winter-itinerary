@@ -1,4 +1,5 @@
 import {
+  publicLinks,
   rentalCar,
   returnTrain,
   shibuHotel,
@@ -6,6 +7,7 @@ import {
   shiroganeya,
   snowMonkeys,
   yen,
+  type PublicLink,
 } from '@/data/bookings'
 import type { StayId } from '@/data/stays'
 import type { MapFocus } from '@/lib/map-focus'
@@ -29,7 +31,7 @@ export type ItineraryDay = {
   logistics: string[]
   fun: string[]
   lodging: LodgingStop[]
-  infoRows?: { title: string; detail: string }[]
+  infoRows?: { title: string; detail: string; links?: PublicLink[] }[]
   mapFocus: MapFocus
   stayId: string
   stayLabel: string
@@ -124,10 +126,12 @@ export const itineraryDays: ItineraryDay[] = [
       ...shinkansen.trains.map((train) => ({
         title: train.name,
         detail: `${train.detail} ${yen(train.yen)}.`,
+        links: [publicLinks.ekiNet, publicLinks.tokyoStation],
       })),
       {
         title: `${rentalCar.company} rental car`,
         detail: `Pick up ${rentalCar.pickup} at ${rentalCar.shop}. Return ${rentalCar.dropoff} at the same shop.`,
+        links: [publicLinks.jnet],
       },
     ],
     fun: ['House settle after check-in.'],
@@ -155,6 +159,13 @@ export const itineraryDays: ItineraryDay[] = [
       'Ski Ryuoo or a nearby hill.',
       'Evening NYE at the ski house.',
     ],
+    infoRows: [
+      {
+        title: 'Ryuoo Ski Park',
+        detail: 'Closest hill from the ski house.',
+        links: [publicLinks.ryuooMap],
+      },
+    ],
     lodging: [],
     mapFocus: 'Yamanouchi',
     stayId: 'yamanouchi',
@@ -176,6 +187,13 @@ export const itineraryDays: ItineraryDay[] = [
     fun: [
       'Ski Shiga Kogen lower (Sun Valley → Hasuike / Ichinose).',
       'Optional light shrine. Onsen after.',
+    ],
+    infoRows: [
+      {
+        title: 'Shiga Kogen',
+        detail: 'Lower areas: Sun Valley, Hasuike, or Ichinose.',
+        links: [publicLinks.shigaMap],
+      },
     ],
     lodging: [],
     mapFocus: 'Yamanouchi',
@@ -202,10 +220,12 @@ export const itineraryDays: ItineraryDay[] = [
       {
         title: `${shiroganeya.name} (${shiroganeya.nameJp})`,
         detail: `${shiroganeya.guests} · ${shiroganeya.rooms} · check-in ${shiroganeya.checkIn} · ${yen(shiroganeya.yen)} ${shiroganeya.pay.toLowerCase()}`,
+        links: [publicLinks.shiroganeyaSite, publicLinks.shiroganeyaMap],
       },
       {
         title: `${shibuHotel.name} (${shibuHotel.nameJp})`,
         detail: `${shibuHotel.guests} · ${shibuHotel.rooms} · check-in ${shibuHotel.checkIn}, checkout ${shibuHotel.checkOut} · ${yen(shibuHotel.yen)} ${shibuHotel.pay.toLowerCase()}`,
+        links: [publicLinks.shibuHotelSite, publicLinks.shibuHotelMap],
       },
     ],
     fun: ['This is one night away from the ski house.'],
@@ -234,6 +254,7 @@ export const itineraryDays: ItineraryDay[] = [
       {
         title: snowMonkeys.name,
         detail: `${snowMonkeys.tickets} · ${yen(snowMonkeys.yen)} total · ${snowMonkeys.hours}`,
+        links: [publicLinks.webket, publicLinks.monkeysSite, publicLinks.monkeysParking],
       },
     ],
     fun: [snowMonkeys.walk],
@@ -262,6 +283,13 @@ export const itineraryDays: ItineraryDay[] = [
       'If sending ski bags back to Tokyo, confirm the house can accept a Yamato pickup (need 48–72h).',
     ],
     fun: ['Ski Ryuoo or a nearby hill.'],
+    infoRows: [
+      {
+        title: 'Ryuoo Ski Park',
+        detail: 'Or another nearby hill.',
+        links: [publicLinks.ryuooMap],
+      },
+    ],
     lodging: [],
     mapFocus: 'Yamanouchi',
     stayId: 'yamanouchi',
@@ -287,10 +315,12 @@ export const itineraryDays: ItineraryDay[] = [
       {
         title: 'Return the rental car',
         detail: `${rentalCar.dropoff} at ${rentalCar.shop}.`,
+        links: [publicLinks.jnet],
       },
       {
         title: returnTrain.name,
         detail: `${returnTrain.detail} ${yen(returnTrain.yen)}.`,
+        links: [publicLinks.ekiNet, publicLinks.naganoStation],
       },
     ],
     fun: [],
@@ -321,6 +351,13 @@ export const itineraryDays: ItineraryDay[] = [
       'Entry time is TBD, set by Yummy Guide. Possible slots are 10:00, 11:00, 12:00, 13:00, 14:00, 15:00, or 16:00 JST. They message the meeting time once it is confirmed.',
       'The guide hands out tickets at the meeting point outside the entrance. Bring a passport or ID matching the booking name, comfy shoes, and cash plus a card.',
       'No food, drinks, or photos inside the museum.',
+    ],
+    infoRows: [
+      {
+        title: 'Ghibli Museum Mitaka',
+        detail: 'Meet outside the entrance, 1-1-83 Shimorenjaku, Mitaka. 9 adults.',
+        links: [publicLinks.ghibliSite, publicLinks.ghibliMap],
+      },
     ],
     fun: [
       'Booked via GetYourGuide, run by Yummy Guide. English-speaking guide, about 1.5 hours: guided highlights, then free time in the rooftop garden, cafe, and shop.',

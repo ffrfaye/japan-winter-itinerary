@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { stayMapLink } from '@/data/bookings'
 import { useFlights } from '@/lib/flights-context'
+import { BookingLinks } from '@/components/BookingLink'
 import { FlightDayLine } from '@/components/FlightDayLine'
 import { LodgingJoinRow } from '@/components/LodgingJoinRow'
 import type { ItineraryDay } from '@/lib/itinerary'
@@ -70,12 +72,14 @@ export function DaySheet({
             Logistics
           </h3>
           {day.lodging.map((stop) => (
-            <LodgingJoinRow
-              key={`${stop.stayId}-${stop.action}`}
-              stayId={stop.stayId}
-              action={stop.action}
-              when={stop.when}
-            />
+            <div key={`${stop.stayId}-${stop.action}`}>
+              <LodgingJoinRow
+                stayId={stop.stayId}
+                action={stop.action}
+                when={stop.when}
+              />
+              <BookingLinks links={[stayMapLink[stop.stayId]]} />
+            </div>
           ))}
         </div>
       ) : null}
@@ -85,6 +89,7 @@ export function DaySheet({
             <div key={row.title} className="rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5">
               <p className="text-[13px] font-medium text-zinc-950">{row.title}</p>
               <p className="text-[13px] leading-snug text-zinc-600">{row.detail}</p>
+              <BookingLinks links={row.links} />
             </div>
           ))}
         </div>
