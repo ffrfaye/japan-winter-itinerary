@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { formatFlightDate } from '@/lib/flight-record'
+import { recordKind, recordKindLabel, type RecordKind } from '@/lib/record-kind'
 
 export type TicketFile = {
   card?: string
@@ -18,12 +19,12 @@ export type TicketItem = {
 
 const labels: Record<string, string> = {
   purchase_number: 'Purchase number',
-  ticket_type: 'Ticket',
+  ticket_type: 'Ticket type',
   quantity: 'Quantity',
   total: 'Total',
   purchased: 'Purchased',
   on_the_day: 'On the day',
-  reservation_number: 'Reservation number',
+  reservation_number: 'Reservation no.',
   train: 'Train',
   departure: 'Departure',
   arrival: 'Arrival',
@@ -36,6 +37,7 @@ const labels: Record<string, string> = {
   car_class: 'Car',
   options: 'Options',
   return_fuel: 'Return fuel',
+  attachment: 'Attachment',
   stay: 'Stay',
   room: 'Room',
   rooms: 'Rooms',
@@ -45,15 +47,15 @@ const labels: Record<string, string> = {
   checkout: 'Checkout',
   address: 'Address',
   phone: 'Phone',
-  booking_reference: 'Booking reference',
+  booking_reference: 'Booking ref',
   slot: 'Entry slot',
   participants: 'Participants',
   meeting_point: 'Meeting point',
-  tickets: 'Tickets',
+  tickets: 'Entry',
   provider_phone: 'Guide phone',
   voucher: 'Voucher',
-  confirmation_code: 'Confirmation code',
-  confirmation_number: 'Confirmation number',
+  confirmation_code: 'Booking ref',
+  confirmation_number: 'Booking ref',
   host: 'Host',
   check_in_instructions: 'Check-in notes',
   parking: 'Parking',
@@ -61,6 +63,11 @@ const labels: Record<string, string> = {
   travelers_seats: 'Seats',
   bags: 'Bags',
   open_question: 'Still open',
+}
+
+const departureRank: Record<string, number> = {
+  'shinkansen-asama-639-dec30': 1,
+  'shinkansen-asama-457-dec30': 2,
 }
 
 export function ticketHash(hash: string): string | true | null {
@@ -85,7 +92,7 @@ export function TicketsView({ id }: { id: string | null }) {
         if (!cancel) setItems(data.items ?? [])
       })
       .catch(() => {
-        if (!cancel) setError('Tickets are available after you enter the passcode.')
+        if (!cancel) setError('Tickets and bookings are available after you enter the passcode.')
       })
     return () => {
       cancel = true
@@ -93,51 +100,79 @@ export function TicketsView({ id }: { id: string | null }) {
   }, [])
 
   if (error) return <p className="text-sm text-zinc-500">{error}</p>
-  if (!items) return <p className="text-sm text-zinc-500">Loading tickets.</p>
+  if (!items) return <p className="text-sm text-zinc-500">Loading tickets and bookings.</p>
 
   const item = id ? items.find((entry) => entry.id === id) : null
-  if (id && !item) return <p className="text-sm text-zinc-500">That ticket is not on this trip.</p>
+  if (id && !item) return <p className="text-sm text-zinc-500">That item is not on this trip.</p>
   if (item) return <TicketDetail item={item} />
+
+  const groups: { kind: RecordKind; note: string }[] = [
+    { kind: 'ticket', note: 'Show these to board or enter.' },
+    { kind: 'booking', note: 'Confirmations for check-in, pickup, and the guide.' },
+  ]
 
   return (
     <section>
-      <h2 className="text-2xl font-semibold tracking-tight">Tickets</h2>
-      <p className="mt-1.5 text-sm text-zinc-500">Confirmations saved for this trip.</p>
-      <ul className="mt-4 divide-y divide-zinc-100 overflow-hidden rounded-xl border border-zinc-200 bg-white">
-        {[...items]
-          .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title))
-          .map((entry) => (
-          <li key={entry.id}>
-            <a href={`#itinerary/tickets/${entry.id}`} className="block px-3.5 py-3">
-              <p className="text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
-                {formatFlightDate(entry.date)}
-                {entry.end_date ? ` to ${formatFlightDate(entry.end_date)}` : ''}
-              </p>
-              <p className="mt-0.5 text-sm font-medium text-zinc-950">{entry.title}</p>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <h2 className="text-2xl font-semibold tracking-tight">Tickets & bookings</h2>
+      <p className="mt-1.5 text-sm text-zinc-500">
+        Entry tickets and booking confirmations for this trip.
+      </p>
+      {groups.map((group) => {
+        const entries = items
+          .filter((entry) => recordKind(entry.id) === group.kind)
+          .sort((a, b) => {
+            const byDate = a.date.localeCompare(b.date)
+            if (byDate !== 0) return byDate
+            return (departureRank[a.id] ?? 50) - (departureRank[b.id] ?? 50) || a.title.localeCompare(b.title)
+          })
+        if (entries.length === 0) return null
+        return (
+          <div key={group.kind} className="mt-5">
+            <h3 className="text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
+              {group.kind === 'ticket' ? 'Tickets' : 'Bookings'}
+            </h3>
+            <p className="mt-1 text-[13px] text-zinc-500">{group.note}</p>
+            <ul className="mt-2 divide-y divide-zinc-100 overflow-hidden rounded-xl border border-zinc-200 bg-white">
+              {entries.map((entry) => (
+                <li key={entry.id}>
+                  <a href={`#itinerary/tickets/${entry.id}`} className="block px-3.5 py-3">
+                    <p className="text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
+                      {formatFlightDate(entry.date)}
+                      {entry.end_date ? ` to ${formatFlightDate(entry.end_date)}` : ''}
+                    </p>
+                    <p className="mt-0.5 text-sm font-medium text-zinc-950">{entry.title}</p>
+                    <span className="mt-1.5 inline-flex rounded-md border border-zinc-200 bg-zinc-50 px-1.5 py-px text-[10px] font-medium text-zinc-600">
+                      {recordKindLabel(group.kind)}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      })}
     </section>
   )
 }
 
 function TicketDetail({ item }: { item: TicketItem }) {
   const codes = item.files.qr_codes ?? []
+  const kind = recordKind(item.id)
   return (
     <article className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
       <div className="border-b border-zinc-200 px-4 py-4">
         <a href="#itinerary/tickets" className="text-[12px] font-medium text-zinc-500">
-          All tickets
+          All tickets & bookings
         </a>
         <p className="mt-2 text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
           {formatFlightDate(item.date)}
           {item.end_date ? ` to ${formatFlightDate(item.end_date)}` : ''}
         </p>
-        <h2 className="mt-1 text-xl font-semibold tracking-tight">{item.title}</h2>
+        <h2 className="mt-2 text-xl font-semibold tracking-tight">{recordKindLabel(kind)}</h2>
+        <p className="mt-1 text-[15px] leading-snug font-medium text-zinc-950">{item.title}</p>
       </div>
       <dl className="px-4 py-2">
-        {rows(item.details).map(([label, value]) => (
+        {rows(item.details, kind).map(([label, value]) => (
           <div key={label} className="grid grid-cols-[38%_1fr] gap-3 border-b border-zinc-100 py-2.5">
             <dt className="text-[13px] font-medium text-zinc-500">{label}</dt>
             <dd className="text-[14px] leading-snug whitespace-pre-line text-zinc-950">{value}</dd>
@@ -183,11 +218,11 @@ function fileUrl(name: string) {
   return `/api/tickets/file/${name.split('/').map(encodeURIComponent).join('/')}`
 }
 
-function rows(details: Record<string, unknown>) {
+function rows(details: Record<string, unknown>, kind: RecordKind) {
   const lines: [string, string][] = []
   for (const [key, value] of Object.entries(details)) {
     if (value == null || key === 'qr_check' || key === 'map') continue
-    const label = labels[key] ?? key.replaceAll('_', ' ')
+    const label = fieldLabel(key, kind)
     if (Array.isArray(value)) {
       lines.push([label, value.map(String).join(', ')])
     } else if (typeof value === 'object') {
@@ -197,6 +232,14 @@ function rows(details: Record<string, unknown>) {
     }
   }
   return lines
+}
+
+function fieldLabel(key: string, kind: RecordKind) {
+  if (kind === 'booking' && (key === 'confirmation_code' || key === 'confirmation_number' || key === 'booking_reference')) {
+    return 'Booking ref'
+  }
+  if (key === 'reservation_number') return 'Reservation no.'
+  return labels[key] ?? key.replaceAll('_', ' ')
 }
 
 function objectLines(value: Record<string, unknown>) {

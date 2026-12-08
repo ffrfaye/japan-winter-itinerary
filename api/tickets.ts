@@ -48,6 +48,11 @@ type TicketItem = {
   files?: TicketFiles
 }
 
+function publicItem(item: TicketItem) {
+  if (!item.id.startsWith('united-')) return item
+  return { ...item, id: 'united-faye-will' }
+}
+
 function fileNames(item: TicketItem) {
   const files = item.files ?? {}
   return [files.card, ...(files.qr_codes ?? []), files.meeting_point_map].filter(
@@ -81,11 +86,14 @@ export async function GET(request: Request) {
   }
   const manifest = await readManifest()
   if (!manifest?.items) {
-    return new Response('Tickets are not ready.', { status: 404, headers: { 'cache-control': 'no-store' } })
+    return new Response('Tickets and bookings are not ready.', {
+      status: 404,
+      headers: { 'cache-control': 'no-store' },
+    })
   }
   if (!file) {
     return Response.json(
-      { items: manifest.items },
+      { items: manifest.items.map(publicItem) },
       { headers: { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex' } },
     )
   }

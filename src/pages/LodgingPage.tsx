@@ -58,6 +58,7 @@ export function LodgingPage() {
           times={`Check-in ${shiroganeya.checkIn} · Dinner ${shiroganeya.dinner}`}
           pay={`${yen(shiroganeya.yen)} ${shiroganeya.pay.toLowerCase()} · ${yen(shiroganeya.each)} each. ${shiroganeya.cars}`}
           links={[publicLinks.shiroganeyaSite, publicLinks.shiroganeyaMap]}
+          recordId="shiroganeya-jan2"
         />
         <OnsenCard
           name={`${shibuHotel.name} (${shibuHotel.nameJp})`}
@@ -67,6 +68,7 @@ export function LodgingPage() {
           times={`Check-in ${shibuHotel.checkIn} · Check-out ${shibuHotel.checkOut} · 1 night`}
           pay={`${yen(shibuHotel.yen)} ${shibuHotel.pay.toLowerCase()} · ${yen(shibuHotel.each)} each.`}
           links={[publicLinks.shibuHotelSite, publicLinks.shibuHotelMap]}
+          recordId="shibu-hotel-jan2"
         />
       </div>
     </div>
@@ -81,6 +83,7 @@ function OnsenCard({
   times,
   pay,
   links,
+  recordId,
 }: {
   name: string
   area: string
@@ -89,6 +92,7 @@ function OnsenCard({
   times: string
   pay: string
   links: { label: string; href: string }[]
+  recordId: string
 }) {
   return (
     <article className="overflow-hidden rounded-xl border border-zinc-200 bg-white px-4 pt-3.5 pb-4 shadow-sm">
@@ -107,6 +111,7 @@ function OnsenCard({
       <p className="mt-1 text-[13px] text-zinc-500">{line}</p>
       <p className="mt-1 text-[13px] text-zinc-500">{pay}</p>
       <BookingLinks links={links} />
+      <TicketButton id={recordId} />
     </article>
   )
 }

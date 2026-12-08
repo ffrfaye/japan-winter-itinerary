@@ -36,14 +36,14 @@ export function ItineraryPage({ mode, onModeChange }: {
 
   return (
     <div className="space-y-5">
-      <div className="relative z-20 flex flex-nowrap items-center justify-start gap-[18px]">
+      <div className="relative z-20 flex flex-wrap items-center justify-start gap-x-[18px] gap-y-2">
         <DayJump days={itineraryDays} index={dayIndex} onJump={jumpTo} />
         <ViewToggle mode={mode} onChange={onModeChange} />
         <a
           href={tickets ? '#itinerary' : '#itinerary/tickets'}
-          className="inline-flex h-7 items-center rounded-lg border border-zinc-200 bg-white px-3 text-[13px] font-medium text-zinc-950"
+          className="inline-flex h-7 shrink-0 items-center rounded-lg border border-zinc-200 bg-white px-3 text-[13px] font-medium text-zinc-950"
         >
-          {tickets ? 'Days' : 'Tickets'}
+          {tickets ? 'Days' : 'Tickets & bookings'}
         </a>
       </div>
       {tickets ? <TicketsView id={tickets === true ? null : tickets} /> : null}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Loader2, Plus, Upload } from 'lucide-react'
+import { TicketButton } from '@/components/BookingLink'
 import {
   avatarClass,
   cityLabel,
@@ -737,12 +738,7 @@ function FlightRow({
         </p>
         {sub ? <p className="mt-0.5 text-[11px] leading-snug text-zinc-400">{sub}</p> : null}
         {flight.people.includes('Faye') && flight.people.includes('Will') ? (
-          <a
-            href="#itinerary/tickets/united-faye-will"
-            className="mt-1.5 inline-flex items-center rounded-lg border border-zinc-950 bg-zinc-950 px-2.5 py-1 text-[12px] font-medium text-white"
-          >
-            Ticket
-          </a>
+          <TicketButton id="united-faye-will" />
         ) : null}
       </div>
       {flight.screenshotPath ? (
