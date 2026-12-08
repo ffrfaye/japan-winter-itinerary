@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { ArrowUpRight, BedDouble, ChevronDown, MapPin, PlaneLanding, PlaneTakeoff, Ticket, TrainFront, type LucideIcon } from 'lucide-react'
 import { BookingLinks } from '@/components/BookingLink'
-import { publicLinks, rentalCar, returnTrain, shinkansen, yen } from '@/data/bookings'
+import { publicLinks, rentalCar, returnTrain, shibuHotel, shinkansen, shiroganeya, snowMonkeys, yen } from '@/data/bookings'
 import { stays, type StayId } from '@/data/stays'
 import { atlasStops } from '@/lib/atlas'
 import { formatFlightDate, landsInJapan, peopleLabel, tripStart, type FlightEntry } from '@/lib/flight-record'
@@ -39,7 +39,7 @@ const bookingsByArc: Record<StayId, BookingItem[]> = {
       options: [{ id: 'ryuoo', name: 'Ryuoo' }, { id: 'shiga', name: 'Shiga Kogen' }, { id: 'madarao', name: 'Madarao' }],
     },
     { activity: 'rental', title: 'Ski rentals', note: 'Bring or rent gear' },
-    { activity: 'monkeys', title: 'Jigokudani Snow Monkey Park', pin: 'jigokudani' },
+    { activity: 'monkeys', title: snowMonkeys.name, pin: 'jigokudani', note: `${snowMonkeys.tickets} · ${yen(snowMonkeys.yen)} total` },
   ],
   kokoro: [{ activity: 'ghibli', title: 'Ghibli Museum guided tour', pin: 'ghibli', note: 'Entry time pending' }],
 }
@@ -204,10 +204,20 @@ export function TripArcCards({ arc, ...actions }: Props) {
               <span className={titleClass}>{stay.shortName}</span>
               <span className="text-[11px] whitespace-nowrap text-zinc-600">{stay.timelineDates}</span>
             </span>
-            <span className={detailClass + ' block'}>{stay.area.replace(/, Tokyo$/, '')}</span>
+            <span className={detailClass + ' block'}>{stay.area.replace(/, Tokyo$/, '')} · {stay.guests}</span>
             <span className="block text-[11px] leading-snug text-zinc-600">Check in {stay.checkIn} · Out {stay.checkOut}</span>
           </span>
         </MapButton>
+        {arc === 'ski' && <div className="mt-2 space-y-1.5 border-t border-zinc-300/50 pt-2">
+          <p className={titleClass}>Shibu Onsen overnight</p>
+          <p className={detailClass}>{shiroganeya.dates}</p>
+          <ul className="space-y-1.5">
+            <li><p className={titleClass}>{shiroganeya.name} · {shiroganeya.guests}</p>
+              <p className={detailClass}>Check in {shiroganeya.checkIn} · Dinner {shiroganeya.dinner} · Breakfast included</p></li>
+            <li><p className={titleClass}>{shibuHotel.name} · {shibuHotel.guests}</p>
+              <p className={detailClass}>{shibuHotel.rooms} · Check in {shibuHotel.checkIn} · Out {shibuHotel.checkOut}</p></li>
+          </ul>
+        </div>}
       </TripCard>
       <TripCard title="Activity bookings" icon={Ticket} href="#planning" linkLabel="Open activity planning">
         <ActivityBookings arc={arc} {...actions} />

@@ -1,11 +1,12 @@
 import { itineraryDays, type ItineraryDay } from '@/data/days'
 import { stayForNight, stayOrder, stays, type Stay, type StayId } from '@/data/stays'
 import { mapPlaces } from '@/lib/map-focus'
+import { ryuooStations } from '@/data/ryuoo-ropeway'
 
 export type LandmarkKind =
   | 'tower' | 'temple' | 'museum' | 'planets' | 'borderless'
   | 'haneda' | 'narita' | 'sumida-house' | 'asakusa-inn'
-  | 'ropeway' | 'spring' | 'ski'
+  | 'alpine-cottage' | 'ropeway' | 'spring' | 'ski' | 'woodland-lift'
 
 export type AtlasPlace = {
   id: string
@@ -61,11 +62,11 @@ const chapters: Record<StayId, Pick<AtlasStop, 'path' | 'arcTitle' | 'name' | 'r
   },
   ski: {
     path: 'yomase', arcTitle: 'Skiing', name: 'Yomase', region: 'yomase', regionLabel: 'Yamanouchi, Nagano',
-    description: 'Head northwest from Tokyo to Yomase, your ski base in Yamanouchi. Ryuoo rises to the east, with the snow monkey valley and Shiga Kogen to the southeast.',
+    description: 'The cottage marks your approximate base in Yomase. Ryuoo’s lower ropeway station is about 2 km east across the valley in a straight line. Shiga Kogen lies up in the highlands to the southeast.',
     places: [
       {
-        id: 'ryuoo', name: 'Ryuoo Ski Park', kind: 'ropeway', lat: 36.7793, lng: 138.4741,
-        detail: 'A nearby choice for Dec 31 or Jan 4. The ropeway climbs from the valley to SORA terrace at 1,770 m.',
+        id: 'ryuoo', name: 'Ryuoo Ski Park', kind: 'ropeway', ...ryuooStations.lower,
+        detail: 'A nearby ski option for Dec 31 or Jan 4. Follow the cable uphill from the red gondola at the lower station to SORA terrace at 1,770 m.',
         source: 'https://www.ryuoo.com/winter/facility/',
       },
       {
@@ -79,7 +80,7 @@ const chapters: Record<StayId, Pick<AtlasStop, 'path' | 'arcTitle' | 'name' | 'r
         source: 'https://en.jigokudani-yaenkoen.co.jp/about/',
       },
       {
-        id: 'madarao', name: 'Madarao', kind: 'ski', lat: 36.8525, lng: 138.2897,
+        id: 'madarao', name: 'Madarao', kind: 'woodland-lift', lat: 36.8525, lng: 138.2897,
         detail: 'A possible ski day, not the Jan 3 plan. The wooded ski bowl sits below Mount Madarao, northwest of Yomase across the valley near Iiyama.',
         source: 'https://www.madarao.jp/en',
       },

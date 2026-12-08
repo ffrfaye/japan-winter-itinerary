@@ -14,6 +14,7 @@ Sources: https://maps.gsi.go.jp/development/ichiran.html#dem
          https://github.com/gsi-cyberjapan/gsimaps-vector-experiment
 Terms:   https://www.gsi.go.jp/ENGLISH/page_e30286.html
 """
+import argparse
 import concurrent.futures
 import io
 import json
@@ -41,7 +42,7 @@ NO_DATA = -32768
 REGIONS = {
     "japan": (128.4, 30.15, 146.05, 45.68, 321, 345, 7),
     "tokyo": (139.46, 35.47, 140.45, 35.96, 161, 121, 10),
-    "yomase": (138.23, 36.65, 138.57, 36.92, 151, 131, 11),
+    "yomase": (138.255, 36.692, 138.520, 36.876, 141, 121, 11),
 }
 
 
@@ -169,7 +170,7 @@ CLUSTERS = {
         (139.5704, 35.6962),
     ],
     "yomase": [
-        (138.4342, 36.7842), (138.4741, 36.7793), (138.493, 36.718),
+        (138.4342, 36.7842), (138.4564, 36.7840), (138.493, 36.718),
         (138.4628, 36.7329), (138.2897, 36.8525),
     ],
 }
@@ -328,9 +329,13 @@ def tokyo_blocks(existing, roads):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--region", choices=REGIONS, help="Refresh a single region")
+    region = parser.parse_args().region
     OUTPUT.mkdir(parents=True, exist_ok=True)
     TILES.mkdir(parents=True, exist_ok=True)
-    for name, bounds in REGIONS.items():
+    for name in ([region] if region else REGIONS):
+        bounds = REGIONS[name]
         data = grid(bounds)
         if name != "japan":
             data.update(regional_features(bounds))

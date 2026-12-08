@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { skiCartography, skiForestMesh } from './ski-terrain'
 import { tokyoBoardBounds, tokyoBoardMesh, tokyoCartography, type TokyoCartography } from './tokyo-board'
 export { tokyoBoardBounds } from './tokyo-board'
 
@@ -31,7 +32,7 @@ export function makeRelief(grid: TerrainGrid, region: AtlasRegion) {
   const scale = 100 / Math.max((east - west) * longitudeKm, (north - south) * 111.1)
   const width = (east - west) * longitudeKm * scale
   const depth = (north - south) * 111.1 * scale
-  const exaggeration = { japan: 20, tokyo: 4, yomase: 1.7 }[region]
+  const exaggeration = { japan: 20, tokyo: 4, yomase: 1.9 }[region]
   const baseline = region === 'yomase' ? 200 : 0
   const top = (height: number) => (region === 'tokyo' ? 0.035 : 0.66) + Math.max(0, height - baseline) * scale * exaggeration / 1000
   const idxAt = (x: number, z: number) => z * cols + x
@@ -46,15 +47,22 @@ export function makeRelief(grid: TerrainGrid, region: AtlasRegion) {
       const elevation = heights[idxAt(Math.min(x0 + dx, cols - 1), Math.min(z0 + dz, rows - 1))]
       return elevation === water ? 0 : elevation
     }
-    const elevation = THREE.MathUtils.lerp(
-      THREE.MathUtils.lerp(h(0, 0), h(1, 0), x - x0),
-      THREE.MathUtils.lerp(h(0, 1), h(1, 1), x - x0), z - z0,
-    )
+    const uCell = x - x0, vCell = z - z0
+    const nw = h(0, 0), ne = h(1, 0), sw = h(0, 1), se = h(1, 1)
+    let elevation
+    if (region === 'yomase') {
+      // Ground the cottage and fir trunks on the actual DEM face even on a steep ridge.
+      elevation = uCell + vCell <= 1
+        ? nw + (ne - nw) * uCell + (sw - nw) * vCell
+        : se + (sw - se) * (1 - uCell) + (ne - se) * (1 - vCell)
+    } else {
+      elevation = THREE.MathUtils.lerp(THREE.MathUtils.lerp(nw, ne, uCell), THREE.MathUtils.lerp(sw, se, uCell), vCell)
+    }
     return new THREE.Vector3((u - 0.5) * width, top(elevation), (v - 0.5) * depth)
   }
 
   const colors = region === 'yomase'
-    ? [[0, '#b8bd9b'], [400, '#a8b89b'], [850, '#86a38f'], [1200, '#b4c5b6'], [1500, '#d3ddd3'], [1800, '#ecf0e6'], [2400, '#f8f8ef']] as const
+    ? [[0, '#c0c7ae'], [400, '#c3cfb8'], [640, '#a0baa9'], [850, '#9db7ad'], [1150, '#bfcfc7'], [1450, '#d9e4e0'], [1800, '#ebf0ec'], [2200, '#f8f8f0']] as const
     : region === 'tokyo' ? [[0, '#d7d4bc'], [50, '#d3d2b9'], [130, '#bfcab0'], [300, '#acbea6']] as const
     : [[0, '#d3d6a8'], [100, '#bbca9b'], [280, '#9aba90'], [650, '#8eae87'], [1050, '#9fb395'], [1550, '#bbbf9f'], [1900, '#d3ccaf'], [2400, '#e6e3cd'], [2800, '#faf8e8']] as const
   const stops = colors.map(([height, hex]) => ({ height, color: new THREE.Color(hex) }))
@@ -84,7 +92,9 @@ export function terrainMesh(relief: Relief, layers: MapDetails[]) {
   const walls: number[] = [], wallColors: number[] = []
   const rawIndex = new Int32Array(rows * cols).fill(-1)
   const midpoints = new Map<number, number>()
-  const wallTints = [new THREE.Color('#9caba0'), new THREE.Color('#d1c8a5'), new THREE.Color('#b9b799')]
+  const ski = relief.region === 'yomase'
+  const wallTints = (ski ? ['#899c98', '#b2c1ba', '#d1dbd3'] : ['#9caba0', '#d1c8a5', '#b9b799']).map(tint => new THREE.Color(tint))
+  const strata = ski ? [0, 0.18, 0.93, 1] : [0, 0.2, 0.31, 1]
   const bottom = relief.region === 'tokyo' ? -0.012 : -0.34
   function add(x: number, z: number, h: number) {
     const k = positions.length / 3
@@ -108,10 +118,9 @@ export function terrainMesh(relief: Relief, layers: MapDetails[]) {
   function wall(a: number, b: number) {
     const [ax, ay, az] = positions.slice(a * 3, a * 3 + 3)
     const [bx, by, bz] = positions.slice(b * 3, b * 3 + 3)
-    const levels = [0, 0.2, 0.31, 1]
     for (let layer = 0; layer < 3; layer++) {
-      const al = bottom + (ay - bottom) * levels[layer], ah = bottom + (ay - bottom) * levels[layer + 1]
-      const bl = bottom + (by - bottom) * levels[layer], bh = bottom + (by - bottom) * levels[layer + 1]
+      const al = bottom + (ay - bottom) * strata[layer], ah = bottom + (ay - bottom) * strata[layer + 1]
+      const bl = bottom + (by - bottom) * strata[layer], bh = bottom + (by - bottom) * strata[layer + 1]
       walls.push(ax, al, az, bx, bl, bz, ax, ah, az, ax, ah, az, bx, bl, bz, bx, bh, bz)
       const tint = wallTints[layer]
       for (let n = 0; n < 6; n++) wallColors.push(tint.r, tint.g, tint.b)
@@ -198,6 +207,7 @@ export function terrainMesh(relief: Relief, layers: MapDetails[]) {
     const cartography = new THREE.Mesh(overlayGeo, ink)
     cartography.renderOrder = level + 1
     group.add(cartography)
+    if ('firs' in details && details.firs.length) group.add(skiForestMesh(details.firs))
     ink.addEventListener('dispose', () => texture.dispose())
   }
   return group
@@ -219,46 +229,12 @@ export function graticule(relief: Relief) {
   return new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: '#789c9e', transparent: true, opacity: 0.19, depthWrite: false }))
 }
 
-// Draw the GSI vector layers once. A single overlay follows the terrain mesh
-// and keeps the local road network inexpensive to orbit on a phone.
-type MapDetails = { image: HTMLCanvasElement; north: number; south: number; west: number; east: number }
-export function localMapDetails(relief: Relief, _pins: { lat: number; lng: number }[], coarse = false): MapDetails | undefined {
-  if (relief.region === 'tokyo') return coarse ? undefined : tokyoCartography(relief)
-  const { grid } = relief
-  if (!grid.roads?.length && !grid.water?.length) return
-  const image = document.createElement('canvas')
-  const { west, east, south, north } = grid
-  image.width = coarse ? 1400 : 3072
-  image.height = Math.min(3072, Math.round(image.width * (north - south) / ((east - west) * Math.cos((north + south) / 2 * Math.PI / 180))))
-  const ctx = image.getContext('2d')!
-  // Leave a clear border so texture clamping stays transparent outside the crop.
-  ctx.beginPath(); ctx.rect(2, 2, image.width - 4, image.height - 4); ctx.clip()
-  function trace(line: number[][]) {
-    for (let i = 0; i < line.length; i++) {
-      const x = (line[i][0] - west) / (east - west) * image.width
-      const y = (north - line[i][1]) / (north - south) * image.height
-      if (i === 0) ctx.moveTo(x, y)
-      else ctx.lineTo(x, y)
-    }
-  }
-  ctx.fillStyle = '#97bdc5'
-  ctx.strokeStyle = '#8fb1ae'
-  ctx.lineWidth = 0.7
-  for (const polygon of grid.water ?? []) {
-    ctx.beginPath()
-    for (const ring of polygon) { trace(ring); ctx.closePath() }
-    ctx.fill('evenodd')
-    ctx.stroke()
-  }
-  ctx.beginPath()
-  for (const road of grid.roads ?? []) trace(road)
-  ctx.strokeStyle = '#b9b593'
-  ctx.lineWidth = 2.4
-  ctx.stroke()
-  ctx.strokeStyle = '#f3edda'
-  ctx.lineWidth = 1.45
-  ctx.stroke()
-  return { image, west, east, north, south }
+// These regional prints follow the mesh and also serve the flat fallback.
+type MapDetails = TokyoCartography | ReturnType<typeof skiCartography>
+export function localMapDetails(relief: Relief, pins: { lat: number; lng: number }[], coarse = false): MapDetails | undefined {
+  if (coarse) return
+  if (relief.region === 'tokyo') return tokyoCartography(relief)
+  if (relief.region === 'yomase') return skiCartography(relief, pins)
 }
 
 export function neighborhoodMesh(relief: Relief) {

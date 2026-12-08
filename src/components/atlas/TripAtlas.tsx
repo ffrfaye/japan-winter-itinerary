@@ -21,7 +21,7 @@ const arcs = atlasStops.map(stop => {
   const tokyo = stop.region === 'tokyo'
   const stayPin: AtlasPin = {
     id: stop.id, label: stop.stay.shortName, lat: stop.lat, lng: stop.lng, kind: 'stay',
-    model: stop.id === 'sumida' ? 'sumida-house' : stop.id === 'kokoro' ? 'asakusa-inn' : undefined,
+    model: stop.id === 'sumida' ? 'sumida-house' : stop.id === 'kokoro' ? 'asakusa-inn' : 'alpine-cottage',
   }
   const landmarks = tokyo ? tokyoLandmarks.filter(place =>
     stop.places.includes(place) || place.id === 'skytree' || place.id === 'sensoji',
@@ -54,7 +54,7 @@ export function TripAtlas() {
   const title = arc?.arcTitle ?? 'Japan'
   const caption = place?.detail ?? stay?.description
   const placeDetails = caption && <>
-    <div><strong>{place?.name ?? stay?.name}</strong>
+    <div><strong>{place?.name ?? (stay?.region === 'yomase' ? stay.stay.shortName : stay?.name)}</strong>
       {place && <a aria-label={'Official guide to ' + place.name} title="Official guide" href={place.source} target="_blank" rel="noreferrer"><ArrowUpRight /></a>}
     </div>
     <p>{caption}</p>
@@ -185,6 +185,7 @@ export function TripAtlas() {
               </section>}
           <small className="atlas-credits">
             Map adapted from <a href="https://maps.gsi.go.jp/vector/" target="_blank" rel="noreferrer">GSI</a>
+            {region === 'yomase' && <> · Ropeway © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a></>}
             {tokyo && <> · <a href="https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d2000000024" target="_blank" rel="noreferrer">Tokyo park data</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>)</>}
           </small>
         </div>

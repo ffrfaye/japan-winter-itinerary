@@ -97,8 +97,15 @@
 }
 
 /* Keep the callouts measurable for projection and reachable by keyboard. */
-.relief-stage[data-region="tokyo"] :is(.relief-pin, .relief-leader),
-.relief-stage[data-region="yomase"] :is(.relief-pin, .relief-leader)[data-kind="place"] {
+.relief-stage[data-region="yomase"] { background: #e3e9e6; }
+.relief-stage[data-region="yomase"][data-map-status="flat"] .relief-dot {
+  width: 13px; height: 13px; border-color: #fffdf5;
+  background: #bd684e; box-shadow: 0 0 0 1px #845546;
+}
+.relief-stage[data-region="yomase"][data-map-status="flat"] .relief-dot[data-kind="stay"] {
+  background: #3c6559; box-shadow: 0 0 0 1px #35594e; border-radius: 3px;
+}
+.relief-stage:is([data-region="tokyo"], [data-region="yomase"]) :is(.relief-pin, .relief-leader) {
   opacity: 0;
   pointer-events: none;
 }

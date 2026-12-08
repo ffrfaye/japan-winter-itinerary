@@ -1,4 +1,5 @@
 import { Vector3 } from 'three'
+import { ryuooStations } from '@/data/ryuoo-ropeway'
 import type { Relief } from './relief'
 
 type Inset = { center: Vector3; width: number; depth: number }
@@ -72,13 +73,15 @@ export function getLandmarkArrival(id: string, relief: Relief, portrait: boolean
         points: [point(138.4521, 36.7829)],
         companion: 'ryuoo',
       }
-    case 'ryuoo':
-      // Keep the ridge and the valley approach visible on either side of the gondola.
+    case 'ryuoo': {
+      const summit = point(ryuooStations.upper.lng, ryuooStations.upper.lat)
+      // Look across the cable from its southern side, with the terminal in front.
       return {
-        direction: portrait ? new Vector3(0.35, 1.45, 1) : new Vector3(-0.6, 1.12, 1),
-        points: [point(138.4521, 36.7829)],
-        label: { text: 'Upper ridge · 1,900 m', point: point(138.49067, 36.77254) },
+        direction: portrait ? new Vector3(-0.8, 1.5, 1) : new Vector3(-0.4, 1.12, 1),
+        points: [],
+        label: { text: 'SORA terrace · 1,770 m', point: summit },
       }
+    }
     case 'shiga':
       // The ponds sit west of Hasuike. From the northwest the lakes and the
       // lower spring stack down a tall screen without hiding the lift.

@@ -49,7 +49,7 @@ export class Miniature {
     this.add(geometry, color, a.lerp(b, 0.5).toArray())
   }
 
-  finish() {
+  finish(mounts?: Record<string, XYZ>) {
     const pieces = this.parts.map(part => part.index ? part.toNonIndexed() : part)
     const geometry = mergeGeometries(pieces)!
     pieces.forEach((part, index) => { if (part !== this.parts[index]) part.dispose() })
@@ -57,11 +57,18 @@ export class Miniature {
     geometry.computeBoundingBox()
     const bounds = geometry.boundingBox!
     const center = bounds.getCenter(new THREE.Vector3())
+    const baseY = bounds.min.y
     const scale = 1 / (bounds.max.y - bounds.min.y)
-    geometry.translate(-center.x, -bounds.min.y, -center.z)
+    geometry.translate(-center.x, -baseY, -center.z)
     geometry.scale(scale, scale, scale)
     const group = new THREE.Group()
     group.add(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82 })))
+    for (const [name, point] of Object.entries(mounts ?? {})) {
+      const mount = new THREE.Object3D()
+      mount.name = name
+      mount.position.set(point[0] - center.x, point[1] - baseY, point[2] - center.z).multiplyScalar(scale)
+      group.add(mount)
+    }
     return group
   }
 }

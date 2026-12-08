@@ -199,7 +199,7 @@ const preferences: Record<string, number[]> = {
   haneda:[2,7,0], ghibli:[1,3,6], borderless:[6,1,2], planets:[7,0,2],
 }
 
-export function placeTokyoLabel(id: string, model: Rect, width: number, height: number, occupied: Rect[], w: number, h: number): Rect {
+export function placeModelLabel(id: string, model: Rect, width: number, height: number, occupied: Rect[], w: number, h: number): Rect {
   const cx = model.x + model.w / 2, cy = model.y + model.h / 2
   const order = [...new Set([...(preferences[id] ?? []), ...directions.keys()])]
   let best = {x:cx, y:cy, w:width, h:height}, lowest = Infinity

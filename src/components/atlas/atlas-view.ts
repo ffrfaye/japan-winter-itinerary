@@ -1,11 +1,12 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { tokyoSymbols, type LandmarkKind } from '@/lib/atlas'
-import { createLandmark } from './landmarks'
+import { createSkiMiniature } from './ski-miniatures'
+import { createRyuooRopeway } from './ryuoo-ropeway'
 import { graticule, localMapDetails, neighborhoodMesh, ocean, setTokyoMiniatureFootprints, terrainMesh, tokyoBoardBounds, type Relief } from './relief'
 
 import { createTokyoInspection } from './tokyo-inspection'
-import { naritaInset, projectedBox, placeTokyoLabel, printedTabletop, contactShadow } from './tokyo-composition'
+import { naritaInset, projectedBox, placeModelLabel, printedTabletop, contactShadow } from './tokyo-composition'
 import { createTravelTrace } from './arc-travel'
 import { getLandmarkArrival, type LandmarkArrival } from './landmark-arrivals'
 
@@ -57,6 +58,7 @@ function rasterRelief(relief: Relief) {
 export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief: Relief, pins: AtlasPin[], onSelect: (id: string) => void, framePlaces = false) {
   const national = relief.region === 'japan'
   const tokyo = relief.region === 'tokyo'
+  const skiing = relief.region === 'yomase'
   const frameTokyoPlaces = tokyo && framePlaces && pins.length > 0
   host.dataset.region = relief.region
   const canvas = document.createElement('canvas')
@@ -65,7 +67,7 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
   let mapCanvas = canvas
   if (!renderer) mapCanvas = document.createElement('canvas')
   mapCanvas.setAttribute('role', 'img')
-  mapCanvas.setAttribute('aria-label', renderer ? 'Interactive topographic relief. Arrow keys rotate, and plus or minus zooms.' + (tokyo ? ' Shift and arrow keys pan.' : '') : 'Topographic relief. Arrow keys pan, and plus or minus zooms.')
+  mapCanvas.setAttribute('aria-label', renderer ? 'Interactive topographic relief. Arrow keys rotate, and plus or minus zooms.' + (!national ? ' Shift and arrow keys pan.' : '') : 'Topographic relief. Arrow keys pan, and plus or minus zooms.')
   mapCanvas.tabIndex = 0
   mapCanvas.className = 'relief-canvas'
   host.prepend(mapCanvas)
@@ -76,7 +78,8 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
   overlay.append(framingArea)
   const camera = new THREE.OrthographicCamera(-50, 50, 50, -50, 0.1, 1800)
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color(tokyo ? '#e3e8e4' : ocean)
+  const tabletopColor = skiing ? '#e3e9e6' : tokyo ? '#e3e8e4' : ocean
+  scene.background = new THREE.Color(tabletopColor)
   const naritaPin = tokyo ? pins.find(pin => pin.id === 'narita') : undefined
   const inset = naritaPin && naritaInset(relief, tokyoBoardBounds.east, tokyoBoardBounds.north, naritaPin)
   const points = pins.map(pin => pin.id === 'narita' && inset ? inset.center : relief.point(pin.lng, pin.lat))
@@ -97,6 +100,7 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
   const touchMode = window.matchMedia('(hover: none), (pointer: coarse)')
   const home = new THREE.Vector3()
   const framePoints: THREE.Vector3[] = []
+  const skiEdges: THREE.Vector3[] = []
   if (national) {
     const { rows, cols, heights } = relief.grid
     for (let row = 0; row < rows; row += 3) for (let col = 0; col < cols; col += 3) {
@@ -114,26 +118,45 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
     if (inset) for (const dx of [-1,1]) for (const dz of [-1,1]) {
       framePoints.push(inset.center.clone().add(new THREE.Vector3(dx * inset.width/2, 0, dz * inset.depth/2)))
     }
-  } else framePoints.push(...points)
+  } else {
+    framePoints.push(...points)
+    const { west, east, south, north, rows, cols } = relief.grid
+    for (let row = 0; row < rows; row++) {
+      const lat = THREE.MathUtils.lerp(north, south, row / (rows - 1))
+      skiEdges.push(relief.point(west, lat), relief.point(east, lat))
+    }
+    for (let col = 0; col < cols; col++) {
+      const lng = THREE.MathUtils.lerp(west, east, col / (cols - 1))
+      skiEdges.push(relief.point(lng, north), relief.point(lng, south))
+    }
+  }
   const homeDirection = new THREE.Vector3(), span = new THREE.Vector3()
   const overviewDistance = 150
   let portrait: boolean | undefined
+  let framedSkiBoard = false
   function fitDirection(isPortrait: boolean) {
     new THREE.Box3().setFromPoints(framePoints).getCenter(home)
     if (!renderer) homeDirection.set(0, 1, 0.00001)
     else if (tokyo) homeDirection.set(-1,1,1)
-    else if (national && isPortrait) homeDirection.set(-0.29, 1.5, 1)
-    else homeDirection.set(national ? 0.29 : -0.9, national ? 1.08 : 0.99, 1)
+    else if (skiing) homeDirection.set(isPortrait ? 0.24 : -0.35, isPortrait ? 1.08 : 0.94, 1)
+    else if (isPortrait) homeDirection.set(-0.29, 1.5, 1)
+    else homeDirection.set(0.29, 1.08, 1)
     homeDirection.normalize()
     const homeCamera = new THREE.OrthographicCamera()
     homeCamera.position.copy(home).addScaledVector(homeDirection, overviewDistance)
     homeCamera.lookAt(home)
     homeCamera.updateMatrixWorld()
     const bounds = new THREE.Box3().setFromPoints(framePoints.map(p => p.clone().applyMatrix4(homeCamera.matrixWorldInverse)))
+    // Fit the cut edges on larger screens. On a phone, give the five stops
+    // the clear space between the trip header and the bottom tray.
+    if (framedSkiBoard) {
+      for (const point of skiEdges) bounds.expandByPoint(point.clone().applyMatrix4(homeCamera.matrixWorldInverse))
+    }
     if (frameTokyoPlaces && inspection) {
       // Include the displaced plinths and full silhouettes in each arc's reset view.
       for (const actor of inspection.actors) bounds.union(actor.bounds.clone().applyMatrix4(homeCamera.matrixWorldInverse))
     }
+    for (const actor of skiMiniatures) bounds.union(actor.bounds.clone().applyMatrix4(homeCamera.matrixWorldInverse))
     home.add(new THREE.Vector3((bounds.max.x + bounds.min.x) / 2, (bounds.max.y + bounds.min.y) / 2, 0).applyQuaternion(homeCamera.quaternion))
     bounds.getSize(span)
   }
@@ -232,17 +255,27 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
   const scaleBar = document.createElement('span')
   scaleBar.className = 'relief-scale'
   overlay.append(compass, scaleBar)
-  const ornaments: { object: THREE.Object3D; kind: LandmarkKind; id: string; scale: number }[] = []
+  const skiMiniatures = skiing && renderer ? pins.flatMap(pin =>
+    pin.model ? [createSkiMiniature(pin, relief)] : [],
+  ) : []
+  for (const actor of skiMiniatures) scene.add(actor.object)
+  const ropeway = skiing ? createRyuooRopeway(relief, renderer ? scene : undefined,
+    skiMiniatures.find(actor => actor.id === 'ryuoo')) : undefined
   const inspection = tokyo ? createTokyoInspection(scene,relief,pins,points,!!renderer) : undefined
+  const pickableModels = inspection?.models ?? skiMiniatures.map(actor => actor.object)
   let keyLight: THREE.DirectionalLight | undefined
   if (renderer) {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFShadowMap
-    const fill = new THREE.HemisphereLight(0xf6fcff, tokyo ? 0xc7d4cf : 0xc1ba9c, tokyo ? 1.69 : 1.48)
+    const fill = new THREE.HemisphereLight(0xf6fcff, skiing ? 0xc4d2cf : tokyo ? 0xc7d4cf : 0xc1ba9c, national ? 1.48 : 1.69)
     scene.add(fill)
     const sun = new THREE.DirectionalLight(tokyo ? 0xfffcf5 : 0xfff5e2, tokyo ? 1.92 : 2.05)
     sun.position.set(-55, 76, -60)
+    if (skiing) {
+      sun.position.set(-54, 86, 45)
+      sun.shadow.intensity = 0.42
+    }
     sun.castShadow = true
     keyLight = sun
     Object.assign(sun.shadow.camera, { left: -84, right: 84, top: 84, bottom: -84, near: 1, far: 250 })
@@ -265,7 +298,7 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
     shadow.position.y = tokyo ? -1.50 : -0.43
     shadow.receiveShadow = true
     scene.add(terrainMesh(relief, layers))
-    if (!tokyo) scene.add(shadow)
+    if (national) scene.add(shadow)
     else disposeTree(shadow)
     if (tokyo) {
       scene.add(printedTabletop(relief))
@@ -276,6 +309,8 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
         inset.group.attach(contactShadow(inset.center,inset.width,inset.depth,1.7))
         scene.add(inset.group)
       }
+    } else if (skiing) {
+      scene.add(contactShadow(new THREE.Vector3(), relief.width, relief.depth, relief.width * 0.22))
     } else scene.add(graticule(relief))
     if (relief.grid.buildings?.length) scene.add(neighborhoodMesh(relief))
     if (national && points.length === 2) {
@@ -289,14 +324,6 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
       overviewRoute = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path), 48, 0.14, 6, false), new THREE.MeshBasicMaterial({ color: '#c65b43' }))
       scene.add(overviewRoute)
     }
-    pins.forEach((pin, index) => {
-      if (!pin.model || national || tokyo) return
-      const object = createLandmark(pin.model)
-      object.position.copy(points[index])
-      object.userData.atlasPin = pin.id
-      scene.add(object)
-      ornaments.push({object, kind:pin.model, id:pin.id, scale:object.scale.x})
-    })
   }
   const flatSymbols = tokyo && !renderer ? pins.flatMap(pin => {
     const index = tokyoSymbols.findIndex(symbol => symbol.id === pin.id)
@@ -329,7 +356,7 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
   }
   function drawFlat() {
     if (!context || !flat) return
-    context.fillStyle = tokyo ? '#e3e8e4' : ocean
+    context.fillStyle = tabletopColor
     context.fillRect(0, 0, w, h)
     const a = screenPoint(new THREE.Vector3(-relief.width / 2, 0, -relief.depth / 2))
     const b = screenPoint(new THREE.Vector3(relief.width / 2, 0, relief.depth / 2))
@@ -339,7 +366,7 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
     context.beginPath()
     for (let x = a.x % gridSize; x <= w; x += gridSize) { context.moveTo(x, 0); context.lineTo(x, h) }
     for (let y = a.y % gridSize; y <= h; y += gridSize) { context.moveTo(0, y); context.lineTo(w, y) }
-    context.stroke()
+    if (!skiing) context.stroke()
     context.save()
     if (tokyo) {
       const nw = screenPoint(relief.point(tokyoBoardBounds.west,tokyoBoardBounds.north))
@@ -352,6 +379,7 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
       context.drawImage(details.image, nw.x, nw.y, se.x - nw.x, se.y - nw.y)
     }
     context.restore()
+    ropeway?.drawFlat(context, screenPoint)
     if (inset) {
       const center = screenPoint(inset.center)
       const px = w * camera.zoom / (camera.right - camera.left)
@@ -431,6 +459,7 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
     }
     const modelRects = new Map<string, Rect>()
     if (inspection && renderer) for (const actor of inspection.actors) modelRects.set(actor.pin.id,projectedBox(actor.bounds,screenPoint))
+    for (const actor of skiMiniatures) modelRects.set(actor.id, projectedBox(actor.bounds, screenPoint))
     for (const { pin, el } of flatSymbols) {
       const actor = inspection!.actors.find(a => a.pin.id === pin.id)!
       const p = screenPoint(actor.position)
@@ -472,12 +501,12 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
         y: THREE.MathUtils.clamp(p.y + offsetY - height / 2, 5, h - height - 5),
         w: width, h: height,
       })
-      const visibleCallout = national || (!tokyo && pin.kind === 'stay') || pin.id === hovered
+      const visibleCallout = national || pin.id === hovered
         || el.matches(':focus-visible') || (touchMode.matches && pin.id === selected)
       let rect = candidate(dx,-8)
       if (visibleCallout) {
-        rect = tokyo
-          ? placeTokyoLabel(pin.id, model ?? {x:p.x-4,y:p.y-4,w:8,h:8}, width,height,occupied,w,h)
+        rect = !national
+          ? placeModelLabel(pin.id, model ?? {x:p.x-4,y:p.y-4,w:8,h:8}, width,height,occupied,w,h)
           : offsets.map(([d,y]) => candidate(d,y)).find(r => occupied.every(o => !overlaps(r,o))) ?? rect
         occupied.push(rect)
       }
@@ -594,15 +623,18 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
     const aspect = visibleWidth / visibleHeight
     const modelsResized = inspection?.resize(visibleWidth)
     if (modelsResized && inspection && renderer) setTokyoMiniatureFootprints(scene,inspection.footprints)
-    if (portrait !== (aspect < 1.25) || (frameTokyoPlaces && modelsResized)) {
+    const previousFullBoard = framedSkiBoard
+    framedSkiBoard = skiing && visibleWidth >= 600
+    if (portrait !== (aspect < 1.25) || previousFullBoard !== framedSkiBoard || (frameTokyoPlaces && modelsResized)) {
       const isOverview = portrait === undefined || (camera.zoom === 1 && controls.target.distanceToSquared(home)<0.001
         && camera.position.clone().sub(home).normalize().distanceToSquared(homeDirection)<0.001)
       portrait = aspect < 1.25
       fitDirection(portrait)
       if (isOverview) orient()
     }
-    const minimum = national ? 12 : relief.region === 'tokyo' ? 5.8 : 24
-    framedHeight = Math.max(minimum, span.y * (tokyo ? 1.22 : national ? 1.18 : 1.72), span.x / aspect * (tokyo ? 1.08 : national ? 1.16 : 1.5))
+    const minimum = national ? 12 : tokyo ? 5.8 : 24
+    framedHeight = Math.max(minimum, span.y * (skiing ? (framedSkiBoard ? 1.06 : 1.35) : tokyo ? 1.22 : 1.18),
+      span.x / aspect * (skiing ? (framedSkiBoard ? 1.05 : 1.18) : tokyo ? 1.08 : 1.16))
     framedWidth = framedHeight * aspect
     const unitsPerPixel = framedHeight / visibleHeight
     const halfW = w * unitsPerPixel / 2, halfH = h * unitsPerPixel / 2
@@ -612,12 +644,6 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
     camera.zoom = Math.min(camera.zoom,controls.maxZoom)
     // A view offset keeps the orbit target at the center of the clear area at every zoom.
     camera.setViewOffset(w, h, (w-left-right)/2, (h-top-bottom)/2, w, h)
-    const sizes: Partial<Record<LandmarkKind, number>> = {ropeway:0.092, ski:0.088, spring:0.07}
-    // A tall viewport widens Yomase's overview in world units. Limit its
-    // miniature boost so the highland ponds and neighboring valley stay visible.
-    const referenceFrustum = Math.max(minimum, span.y*1.72, span.x) // 3:2 overview
-    const ornamentFrustum = Math.min(framedHeight, referenceFrustum*1.25)
-    for (const {object,kind} of ornaments) object.scale.setScalar(ornamentFrustum*(sizes[kind] ?? 0.08))
     if (renderer) renderer.setSize(w, h)
     else { mapCanvas.width = w; mapCanvas.height = h }
     redraw()
@@ -754,13 +780,15 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
     const center = frame.getCenter(new THREE.Vector3()).applyMatrix4(viewToWorld)
     const zoom = Math.min(framedWidth*0.8/size.x, framedHeight*0.72/size.y)
     const offset = renderer ? direction.clone().setLength(camera.position.distanceTo(controls.target)) : undefined
-    flyTo(center, THREE.MathUtils.clamp(zoom, controls.minZoom, maxMapZoom), 900, offset)
+    // The ski landing can magnify the fixed relief to show a station and its
+    // cable together. Zooming uses the same 1 km print as manual inspection.
+    const arrivalLimit = skiing ? controls.maxZoom : maxMapZoom
+    flyTo(center, THREE.MathUtils.clamp(zoom, controls.minZoom, arrivalLimit), 900, offset)
   }
 
   function modelBounds(id: string) {
     if (inspection) return inspection.actors.find(actor => actor.pin.id === id)?.bounds
-    const ornament = ornaments.find(item => item.id === id)
-    return ornament && new THREE.Box3().setFromObject(ornament.object)
+    return skiMiniatures.find(actor => actor.id === id)?.bounds
   }
 
   function select(id: string | undefined, focus: boolean) {
@@ -842,8 +870,7 @@ export function createAtlasView(host: HTMLElement, overlay: HTMLElement, relief:
   }
   function pickOnMap(x: number,y: number) {
     ray.setFromCamera(new THREE.Vector2(x/w*2-1,1-y/h*2),camera)
-    const models = inspection?.models ?? ornaments.map(item => item.object)
-    const intersection = ray.intersectObjects(models,true)[0]
+    const intersection = ray.intersectObjects(pickableModels,true)[0]
     let picked: THREE.Object3D | null = intersection?.object ?? null
     while (picked && !picked.userData.atlasPin) picked = picked.parent
     if (picked && intersection) return { id:picked.userData.atlasPin as string, point:intersection.point }
