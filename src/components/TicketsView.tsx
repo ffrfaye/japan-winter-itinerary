@@ -104,7 +104,9 @@ export function TicketsView({ id }: { id: string | null }) {
       <h2 className="text-2xl font-semibold tracking-tight">Tickets</h2>
       <p className="mt-1.5 text-sm text-zinc-500">Confirmations saved for this trip.</p>
       <ul className="mt-4 divide-y divide-zinc-100 overflow-hidden rounded-xl border border-zinc-200 bg-white">
-        {items.map((entry) => (
+        {[...items]
+          .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title))
+          .map((entry) => (
           <li key={entry.id}>
             <a href={`#itinerary/tickets/${entry.id}`} className="block px-3.5 py-3">
               <p className="text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
@@ -178,7 +180,7 @@ function TicketDetail({ item }: { item: TicketItem }) {
 }
 
 function fileUrl(name: string) {
-  return `/api/tickets/file?name=${encodeURIComponent(name)}`
+  return `/api/tickets/file/${name.split('/').map(encodeURIComponent).join('/')}`
 }
 
 function rows(details: Record<string, unknown>) {
