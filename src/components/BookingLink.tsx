@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, Ticket } from 'lucide-react'
 import type { PublicLink } from '@/data/bookings'
 
 export function BookingLinks({ links }: { links?: readonly PublicLink[] }) {
@@ -18,5 +18,17 @@ export function BookingLinks({ links }: { links?: readonly PublicLink[] }) {
         </a>
       ))}
     </div>
+  )
+}
+
+export function TicketButton({ id }: { id: string }) {
+  return (
+    <a
+      href={`#itinerary/tickets/${id}`}
+      className="mt-1.5 flex items-center gap-2 rounded-lg border border-zinc-950 bg-zinc-950 px-2.5 py-1.5 text-[12px] font-medium text-white"
+    >
+      <Ticket className="size-3.5 shrink-0" aria-hidden="true" />
+      <span className="min-w-0 flex-1">Ticket</span>
+    </a>
   )
 }

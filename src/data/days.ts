@@ -31,7 +31,7 @@ export type ItineraryDay = {
   logistics: string[]
   fun: string[]
   lodging: LodgingStop[]
-  infoRows?: { title: string; detail: string; links?: PublicLink[] }[]
+  infoRows?: { title: string; detail: string; links?: PublicLink[]; ticketId?: string }[]
   mapFocus: MapFocus
   stayId: string
   stayLabel: string
@@ -127,11 +127,16 @@ export const itineraryDays: ItineraryDay[] = [
         title: train.name,
         detail: `${train.detail} ${yen(train.yen)}.`,
         links: [publicLinks.ekiNet, publicLinks.tokyoStation],
+        ticketId:
+          train.name === 'Asama 639'
+            ? 'shinkansen-asama-639-dec30'
+            : 'shinkansen-asama-457-dec30',
       })),
       {
         title: `${rentalCar.company} rental car`,
         detail: `Pick up ${rentalCar.pickup} at ${rentalCar.shop}. Return ${rentalCar.dropoff} at the same shop.`,
         links: [publicLinks.jnet],
+        ticketId: 'jnet-rental-car',
       },
     ],
     fun: ['House settle after check-in.'],
@@ -221,11 +226,13 @@ export const itineraryDays: ItineraryDay[] = [
         title: `${shiroganeya.name} (${shiroganeya.nameJp})`,
         detail: `${shiroganeya.guests} · ${shiroganeya.rooms} · check-in ${shiroganeya.checkIn} · ${yen(shiroganeya.yen)} ${shiroganeya.pay.toLowerCase()}`,
         links: [publicLinks.shiroganeyaSite, publicLinks.shiroganeyaMap],
+        ticketId: 'shiroganeya-jan2',
       },
       {
         title: `${shibuHotel.name} (${shibuHotel.nameJp})`,
         detail: `${shibuHotel.guests} · ${shibuHotel.rooms} · check-in ${shibuHotel.checkIn}, checkout ${shibuHotel.checkOut} · ${yen(shibuHotel.yen)} ${shibuHotel.pay.toLowerCase()}`,
         links: [publicLinks.shibuHotelSite, publicLinks.shibuHotelMap],
+        ticketId: 'shibu-hotel-jan2',
       },
     ],
     fun: ['This is one night away from the ski house.'],
@@ -254,7 +261,8 @@ export const itineraryDays: ItineraryDay[] = [
       {
         title: snowMonkeys.name,
         detail: `${snowMonkeys.tickets} · ${yen(snowMonkeys.yen)} total · ${snowMonkeys.hours}`,
-        links: [publicLinks.webket, publicLinks.monkeysSite, publicLinks.monkeysParking],
+        links: [publicLinks.monkeysSite, publicLinks.monkeysParking],
+        ticketId: 'snow-monkey-jan3',
       },
     ],
     fun: [snowMonkeys.walk],
@@ -316,11 +324,13 @@ export const itineraryDays: ItineraryDay[] = [
         title: 'Return the rental car',
         detail: `${rentalCar.dropoff} at ${rentalCar.shop}.`,
         links: [publicLinks.jnet],
+        ticketId: 'jnet-rental-car',
       },
       {
         title: returnTrain.name,
         detail: `${returnTrain.detail} ${yen(returnTrain.yen)}.`,
         links: [publicLinks.ekiNet, publicLinks.naganoStation],
+        ticketId: 'shinkansen-kagayaki-530-jan5',
       },
     ],
     fun: [],
@@ -357,6 +367,7 @@ export const itineraryDays: ItineraryDay[] = [
         title: 'Ghibli Museum Mitaka',
         detail: 'Meet outside the entrance, 1-1-83 Shimorenjaku, Mitaka. 9 adults.',
         links: [publicLinks.ghibliSite, publicLinks.ghibliMap],
+        ticketId: 'ghibli-tour-jan6',
       },
     ],
     fun: [

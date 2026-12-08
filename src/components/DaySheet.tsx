@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { stayMapLink } from '@/data/bookings'
 import { useFlights } from '@/lib/flights-context'
-import { BookingLinks } from '@/components/BookingLink'
+import { BookingLinks, TicketButton } from '@/components/BookingLink'
 import { FlightDayLine } from '@/components/FlightDayLine'
 import { LodgingJoinRow } from '@/components/LodgingJoinRow'
 import type { ItineraryDay } from '@/lib/itinerary'
@@ -90,6 +90,7 @@ export function DaySheet({
               <p className="text-[13px] font-medium text-zinc-950">{row.title}</p>
               <p className="text-[13px] leading-snug text-zinc-600">{row.detail}</p>
               <BookingLinks links={row.links} />
+              {row.ticketId ? <TicketButton id={row.ticketId} /> : null}
             </div>
           ))}
         </div>

@@ -20,7 +20,7 @@
   "booked": [
     {
       "names": "Faye + Will",
-      "pnr": "GSCT9K",
+      "pnr": "",
       "status": "booked",
       "outbound": {
         "flight": "UA837",

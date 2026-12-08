@@ -41,10 +41,6 @@ export const publicLinks = {
     label: 'Shibu Hotel on Google Maps',
     href: mapSearch('渋ホテル 山ノ内町平穏2173'),
   },
-  webket: {
-    label: 'Snow monkey tickets on Webket',
-    href: 'https://webket.jp/pc/ticket/index?fc=00480&ac=8001',
-  },
   monkeysSite: {
     label: 'Jigokudani Yaen-koen official site',
     href: 'https://en.jigokudani-yaenkoen.co.jp/',

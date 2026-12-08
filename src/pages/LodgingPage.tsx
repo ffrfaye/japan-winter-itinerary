@@ -1,4 +1,4 @@
-import { BookingLinks } from '@/components/BookingLink'
+import { BookingLinks, TicketButton } from '@/components/BookingLink'
 import { publicLinks, shibuHotel, shiroganeya, stayMapLink, yen } from '@/data/bookings'
 import { stayOrder, stays, type StayId } from '@/data/stays'
 import { Button } from '@/components/ui/button'
@@ -156,6 +156,15 @@ function StayCard({ id }: { id: StayId }) {
           </a>
         </Button>
         <BookingLinks links={[stayMapLink[id]]} />
+        <TicketButton
+          id={
+            id === 'sumida'
+              ? 'airbnb-sumida'
+              : id === 'ski'
+                ? 'airbnb-alpine-cottage-ryuo'
+                : 'airbnb-kokoro-inn'
+          }
+        />
         <p className="mt-3 text-center">
           <a
             href={stay.listing}

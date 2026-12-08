@@ -6,6 +6,12 @@
   "proxy": {
     "entrypoint": "middleware.ts"
   },
+  "rewrites": [
+    {
+      "source": "/api/tickets/file/:name*",
+      "destination": "/api/tickets?file=:name*"
+    }
+  ],
   "functions": {
     "api/flights/parse.ts": {
       "maxDuration": 60

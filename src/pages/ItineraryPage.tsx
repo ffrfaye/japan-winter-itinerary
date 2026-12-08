@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { BookingLinks } from '@/components/BookingLink'
+import { useEffect, useState } from 'react'
+import { BookingLinks, TicketButton } from '@/components/BookingLink'
+import { TicketsView, ticketHash } from '@/components/TicketsView'
 import { DayJump } from '@/components/DayJump'
 import { TripAtlas } from '@/components/atlas/TripAtlas'
 import { FlightDayLine } from '@/components/FlightDayLine'
@@ -16,6 +17,13 @@ export function ItineraryPage({ mode, onModeChange }: {
   onModeChange: (next: ViewMode) => void
 }) {
   const [dayIndex, setDayIndex] = useState(0)
+  const [hash, setHash] = useState(() => window.location.hash)
+  useEffect(() => {
+    const sync = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+  const tickets = ticketHash(hash)
   function jumpTo(index: number) {
     setDayIndex(index)
     document.getElementById(`day-${itineraryDays[index].id}`)?.scrollIntoView({
@@ -31,8 +39,15 @@ export function ItineraryPage({ mode, onModeChange }: {
       <div className="relative z-20 flex flex-nowrap items-center justify-start gap-[18px]">
         <DayJump days={itineraryDays} index={dayIndex} onJump={jumpTo} />
         <ViewToggle mode={mode} onChange={onModeChange} />
+        <a
+          href={tickets ? '#itinerary' : '#itinerary/tickets'}
+          className="inline-flex h-7 items-center rounded-lg border border-zinc-200 bg-white px-3 text-[13px] font-medium text-zinc-950"
+        >
+          {tickets ? 'Days' : 'Tickets'}
+        </a>
       </div>
-      <div className="space-y-7">
+      {tickets ? <TicketsView id={tickets === true ? null : tickets} /> : null}
+      <div className={tickets ? 'hidden' : 'space-y-7'}>
         {atlasStops.map((group) => (
           <section key={group.id}>
             <h2 className="mb-2 text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
@@ -58,6 +73,7 @@ function InfoRows({ rows }: { rows?: ItineraryDay['infoRows'] }) {
           <p className="text-[12px] font-medium text-zinc-950">{row.title}</p>
           <p className="text-[11px] leading-snug text-zinc-500">{row.detail}</p>
           <BookingLinks links={row.links} />
+          {row.ticketId ? <TicketButton id={row.ticketId} /> : null}
         </div>
       ))}
     </div>
