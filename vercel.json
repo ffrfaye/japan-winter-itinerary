@@ -3,6 +3,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "npm ci",
+  "proxy": {
+    "entrypoint": "middleware.ts"
+  },
   "functions": {
     "api/flights/parse.ts": {
       "maxDuration": 60
