@@ -77,6 +77,22 @@ export const publicLinks = {
     label: 'Shiga Kogen on Google Maps',
     href: mapSearch('Shiga Kogen Ski Resort'),
   },
+  teamLabSite: {
+    label: 'teamLab Borderless official site',
+    href: 'https://www.teamlab.art/e/tokyo/',
+  },
+  teamLabMap: {
+    label: 'Azabudai Hills Garden Plaza B on Google Maps',
+    href: mapSearch('teamLab Borderless Azabudai Hills Garden Plaza B'),
+  },
+  moriSite: {
+    label: 'Mori Art Museum exhibition page',
+    href: 'https://www.mori.art.museum/en/exhibitions/marikomori/',
+  },
+  moriMap: {
+    label: 'Mori Art Museum on Google Maps',
+    href: mapSearch('Mori Art Museum Roppongi Hills'),
+  },
 } as const satisfies Record<string, PublicLink>
 
 export const stayMapLink = {
@@ -140,6 +156,8 @@ export const shiroganeya = {
   each: 18500,
   pay: 'Paid at the inn',
   cars: 'The group arrives in 2 cars.',
+  dinnerNote:
+    'Inn declined dinner-only for the 2 friends staying elsewhere (Jan 2 is very busy). They need a separate dinner plan.',
 } as const
 
 export const shibuHotel = {
@@ -164,4 +182,30 @@ export const snowMonkeys = {
   hours: 'Open 9am to 4pm. Arrive by 3:30pm.',
   walk: 'About a 30-minute walk in the snow from the parking area.',
   ticketsNote: 'Tickets are in Faye\'s email. The group goes straight to the entrance gate.',
+} as const
+
+export const moriMuseum = {
+  name: 'Mori Art Museum',
+  exhibition: 'Mariko Mori: All That Shines',
+  exhibitionJp: '森万里子：燦燦',
+  when: 'Around 14:00',
+  place: 'Roppongi Hills',
+  guests: '8 adults',
+  orders: '4 orders',
+  yen: 18400,
+  each: 2300,
+  note: 'QR codes appear on the museum ticket site on the day. Not changeable or refundable.',
+} as const
+
+export const teamLabBorderless = {
+  name: 'teamLab Borderless',
+  entry: 'Entry 18:30 to 19:00',
+  place: 'Azabudai Hills Garden Plaza B, B1, 5-9 Toranomon, Minato-ku',
+  guests: '8 adults',
+  orders: '2 orders (6 adults and 2 adults)',
+  yen: 38400,
+  six: 28800,
+  two: 9600,
+  changes: 'Date and time can be changed up to 3 times, until 2 hours before entry.',
+  onTheDay: 'Show the tickets from the teamLab purchase-complete emails.',
 } as const

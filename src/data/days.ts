@@ -4,8 +4,10 @@ import {
   returnTrain,
   shibuHotel,
   shinkansen,
+  moriMuseum,
   shiroganeya,
   snowMonkeys,
+  teamLabBorderless,
   yen,
   type PublicLink,
 } from '@/data/bookings'
@@ -94,10 +96,27 @@ export const itineraryDays: ItineraryDay[] = [
     short: '29 Dec',
     dayNumber: 3,
     city: 'Tokyo',
-    kinds: ['Maybe'],
-    title: 'Maybe: double teamLab (Planets + Borderless) + Acid City day',
-    summary: 'Maybe: double teamLab (Planets + Borderless) + Acid City day.',
-    logistics: [],
+    kinds: [],
+    title: 'Mori Art Museum, then teamLab Borderless',
+    summary: `${moriMuseum.when} at ${moriMuseum.name} for ${moriMuseum.exhibition}. ${teamLabBorderless.name} ${teamLabBorderless.entry.toLowerCase()} at Azabudai Hills.`,
+    logistics: [
+      moriMuseum.note,
+      `${teamLabBorderless.changes} ${teamLabBorderless.onTheDay}`,
+    ],
+    infoRows: [
+      {
+        title: `${moriMuseum.name} (${moriMuseum.exhibitionJp})`,
+        detail: `${moriMuseum.when}. ${moriMuseum.exhibition}. ${moriMuseum.place}. ${moriMuseum.guests}, ${moriMuseum.orders}, ${yen(moriMuseum.yen)} total.`,
+        links: [publicLinks.moriSite, publicLinks.moriMap],
+        ticketId: 'mori-art-museum',
+      },
+      {
+        title: teamLabBorderless.name,
+        detail: `${teamLabBorderless.entry}. ${teamLabBorderless.place}. ${teamLabBorderless.guests}, ${teamLabBorderless.orders}, ${yen(teamLabBorderless.yen)} total.`,
+        links: [publicLinks.teamLabSite, publicLinks.teamLabMap],
+        ticketId: 'teamlab-borderless-dec29',
+      },
+    ],
     fun: [],
     lodging: [],
     mapFocus: 'Tokyo',
@@ -218,13 +237,13 @@ export const itineraryDays: ItineraryDay[] = [
     summary:
       'Night in Shibu Onsen. Shiroganeya for 8 adults, with dinner and breakfast. Shibu Hotel for 2 guests, room only. The group arrives in 2 cars.',
     logistics: [
-      `${shiroganeya.name} (${shiroganeya.nameJp}): ${shiroganeya.rooms}. ${shiroganeya.meals}. Check-in ${shiroganeya.checkIn}, dinner ${shiroganeya.dinner}. ${yen(shiroganeya.yen)} ${shiroganeya.pay.toLowerCase()}.`,
+      `${shiroganeya.name} (${shiroganeya.nameJp}): ${shiroganeya.rooms}. ${shiroganeya.meals}. Check-in ${shiroganeya.checkIn}, dinner ${shiroganeya.dinner}. ${yen(shiroganeya.yen)} ${shiroganeya.pay.toLowerCase()}. ${shiroganeya.dinnerNote}`,
       `${shibuHotel.name} (${shibuHotel.nameJp}): ${shibuHotel.rooms}. Check-in ${shibuHotel.checkIn}, checkout ${shibuHotel.checkOut}. ${yen(shibuHotel.yen)} ${shibuHotel.pay.toLowerCase()}.`,
     ],
     infoRows: [
       {
         title: `${shiroganeya.name} (${shiroganeya.nameJp})`,
-        detail: `${shiroganeya.guests} · ${shiroganeya.rooms} · check-in ${shiroganeya.checkIn} · ${yen(shiroganeya.yen)} ${shiroganeya.pay.toLowerCase()}`,
+        detail: `${shiroganeya.guests} · ${shiroganeya.rooms} · check-in ${shiroganeya.checkIn} · ${yen(shiroganeya.yen)} ${shiroganeya.pay.toLowerCase()}. ${shiroganeya.dinnerNote}`,
         links: [publicLinks.shiroganeyaSite, publicLinks.shiroganeyaMap],
         ticketId: 'shiroganeya-jan2',
       },

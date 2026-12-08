@@ -63,11 +63,19 @@ const labels: Record<string, string> = {
   travelers_seats: 'Seats',
   bags: 'Bags',
   open_question: 'Still open',
+  entry: 'Entry',
+  place: 'Place',
+  orders: 'Order numbers',
+  changes: 'Changes',
+  dinner_note: 'Dinner',
+  visit: 'Time',
 }
 
 const departureRank: Record<string, number> = {
   'shinkansen-asama-639-dec30': 1,
   'shinkansen-asama-457-dec30': 2,
+  'mori-art-museum': 1,
+  'teamlab-borderless-dec29': 2,
 }
 
 export function ticketHash(hash: string): string | true | null {
@@ -172,7 +180,7 @@ function TicketDetail({ item }: { item: TicketItem }) {
         <p className="mt-1 text-[15px] leading-snug font-medium text-zinc-950">{item.title}</p>
       </div>
       <dl className="px-4 py-2">
-        {rows(item.details, kind).map(([label, value]) => (
+        {rows(item.details, kind, item.id).map(([label, value]) => (
           <div key={label} className="grid grid-cols-[38%_1fr] gap-3 border-b border-zinc-100 py-2.5">
             <dt className="text-[13px] font-medium text-zinc-500">{label}</dt>
             <dd className="text-[14px] leading-snug whitespace-pre-line text-zinc-950">{value}</dd>
@@ -218,13 +226,13 @@ function fileUrl(name: string) {
   return `/api/tickets/file/${name.split('/').map(encodeURIComponent).join('/')}`
 }
 
-function rows(details: Record<string, unknown>, kind: RecordKind) {
+function rows(details: Record<string, unknown>, kind: RecordKind, id: string) {
   const lines: [string, string][] = []
   for (const [key, value] of Object.entries(details)) {
     if (value == null || key === 'qr_check' || key === 'map') continue
-    const label = fieldLabel(key, kind)
+    const label = fieldLabel(key, kind, id)
     if (Array.isArray(value)) {
-      lines.push([label, value.map(String).join(', ')])
+      lines.push([label, formatList(value)])
     } else if (typeof value === 'object') {
       lines.push([label, objectLines(value as Record<string, unknown>)])
     } else {
@@ -234,12 +242,29 @@ function rows(details: Record<string, unknown>, kind: RecordKind) {
   return lines
 }
 
-function fieldLabel(key: string, kind: RecordKind) {
+function fieldLabel(key: string, kind: RecordKind, id: string) {
   if (kind === 'booking' && (key === 'confirmation_code' || key === 'confirmation_number' || key === 'booking_reference')) {
     return 'Booking ref'
   }
   if (key === 'reservation_number') return 'Reservation no.'
+  if (key === 'orders' && id === 'teamlab-borderless-dec29') return 'Ticket numbers'
   return labels[key] ?? key.replaceAll('_', ' ')
+}
+
+function formatList(value: unknown[]) {
+  return value.map((entry) => {
+    if (entry && typeof entry === 'object') {
+      const row = entry as Record<string, unknown>
+      const bits = [
+        row.ticket,
+        row.adults != null ? `${row.adults} adults` : null,
+        row.total,
+      ].filter((bit) => bit != null && bit !== '')
+      if (bits.length > 0) return bits.map(String).join(' · ')
+      return objectLines(row)
+    }
+    return String(entry)
+  }).join('\n')
 }
 
 function objectLines(value: Record<string, unknown>) {
