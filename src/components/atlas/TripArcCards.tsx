@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { ArrowUpRight, BedDouble, ChevronDown, MapPin, PlaneLanding, PlaneTakeoff, Ticket, TrainFront, type LucideIcon } from 'lucide-react'
 import { BookingLinks } from '@/components/BookingLink'
-import { publicLinks, rentalCar, returnTrain, shibuHotel, shinkansen, shiroganeya, snowMonkeys, yen } from '@/data/bookings'
+import { moriMuseum, publicLinks, rentalCar, returnTrain, shibuHotel, shinkansen, shiroganeya, snowMonkeys, teamLabBorderless, yen } from '@/data/bookings'
 import { stays, type StayId } from '@/data/stays'
 import { atlasStops } from '@/lib/atlas'
 import { formatFlightDate, landsInJapan, peopleLabel, tripStart, type FlightEntry } from '@/lib/flight-record'
@@ -29,10 +29,19 @@ type BookingItem = {
 }
 
 const bookingsByArc: Record<StayId, BookingItem[]> = {
-  sumida: [{
-    activity: 'teamlab', title: 'teamLab timed entry',
-    options: [{ id: 'planets', name: 'Planets' }, { id: 'borderless', name: 'Borderless' }],
-  }],
+  sumida: [
+    {
+      activity: 'mori',
+      title: moriMuseum.name,
+      note: `${moriMuseum.when}. ${moriMuseum.exhibition}. ${moriMuseum.guests}.`,
+    },
+    {
+      activity: 'teamlab',
+      title: teamLabBorderless.name,
+      pin: 'borderless',
+      note: `${teamLabBorderless.entry}. ${teamLabBorderless.guests}.`,
+    },
+  ],
   ski: [
     {
       activity: 'lifts', title: 'Lift tickets',

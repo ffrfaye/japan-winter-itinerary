@@ -57,6 +57,7 @@ export function LodgingPage() {
           line={`${shiroganeya.guests} · ${shiroganeya.rooms} · ${shiroganeya.meals}`}
           times={`Check-in ${shiroganeya.checkIn} · Dinner ${shiroganeya.dinner}`}
           pay={`${yen(shiroganeya.yen)} ${shiroganeya.pay.toLowerCase()} · ${yen(shiroganeya.each)} each. ${shiroganeya.cars}`}
+          note={shiroganeya.dinnerNote}
           links={[publicLinks.shiroganeyaSite, publicLinks.shiroganeyaMap]}
           recordId="shiroganeya-jan2"
         />
@@ -82,6 +83,7 @@ function OnsenCard({
   line,
   times,
   pay,
+  note,
   links,
   recordId,
 }: {
@@ -91,6 +93,7 @@ function OnsenCard({
   line: string
   times: string
   pay: string
+  note?: string
   links: { label: string; href: string }[]
   recordId: string
 }) {
@@ -110,6 +113,7 @@ function OnsenCard({
       <p className="mt-1.5 text-[13px] leading-snug text-zinc-500">{area}</p>
       <p className="mt-1 text-[13px] text-zinc-500">{line}</p>
       <p className="mt-1 text-[13px] text-zinc-500">{pay}</p>
+      {note ? <p className="mt-1 text-[13px] text-zinc-500">{note}</p> : null}
       <BookingLinks links={links} />
       <TicketButton id={recordId} />
     </article>

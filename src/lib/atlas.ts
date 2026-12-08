@@ -50,12 +50,12 @@ const chapters: Record<StayId, Pick<AtlasStop, 'path' | 'arcTitle' | 'name' | 'r
       },
       {
         id: 'planets', name: 'teamLab Planets', kind: 'planets', lat: 35.649261, lng: 139.789645,
-        detail: 'An option for Dec 29. Planets sits beside Shin-Toyosu Station on reclaimed land in Tokyo Bay. Follow the edge of Toyosu southwest from the museum to the open harbor.',
+        detail: 'Planets sits beside Shin-Toyosu Station on reclaimed land in Tokyo Bay. Follow the edge of Toyosu southwest from the museum to the open harbor.',
         source: 'https://www.teamlab.art/e/planets/',
       },
       {
         id: 'borderless', name: 'teamLab Borderless', kind: 'borderless', lat: 35.6621333, lng: 139.7409009,
-        detail: 'The other teamLab option for Dec 29 is in Azabudai Hills, about 5 km west of Planets in a straight line. Find Borderless underground on level B1 of Garden Plaza B.',
+        detail: 'Booked for Dec 29, entry 18:30 to 19:00. Find Borderless underground on level B1 of Garden Plaza B at Azabudai Hills.',
         source: 'https://www.teamlab.art/en/e/tokyo/',
       },
     ],

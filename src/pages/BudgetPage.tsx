@@ -5,8 +5,10 @@ import {
   returnTrain,
   shibuHotel,
   shinkansen,
+  moriMuseum,
   shiroganeya,
   snowMonkeys,
+  teamLabBorderless,
   yen,
 } from '@/data/bookings'
 import { stays } from '@/data/stays'
@@ -114,6 +116,18 @@ const yenLines = [
     note: `${snowMonkeys.tickets} for Jan 3. ${yen(snowMonkeys.each)} each. Booked.`,
     badge: 'Booked',
   },
+  {
+    label: moriMuseum.name,
+    amount: yen(moriMuseum.yen),
+    note: `${moriMuseum.when} on Dec 29. ${moriMuseum.exhibition}. ${moriMuseum.guests}, ${yen(moriMuseum.each)} each, ${moriMuseum.orders}. Booked.`,
+    badge: 'Booked',
+  },
+  {
+    label: teamLabBorderless.name,
+    amount: yen(teamLabBorderless.yen),
+    note: `Dec 29, ${teamLabBorderless.entry.toLowerCase()}. ${teamLabBorderless.guests} in ${teamLabBorderless.orders}: ${yen(teamLabBorderless.six)} and ${yen(teamLabBorderless.two)}. Booked.`,
+    badge: 'Booked',
+  },
 ]
 
 export function BudgetPage() {
@@ -124,8 +138,8 @@ export function BudgetPage() {
       <h2 className="text-2xl font-semibold tracking-tight">Budget</h2>
       <p className="mt-1.5 text-sm leading-snug text-zinc-500">
         Per person, if you stay all three Airbnb legs. Those lodging totals are in
-        dollars. Trains, the rental car, Shibu Onsen, and the snow monkey tickets are
-        listed in yen, with where the money is paid.
+        dollars. Trains, the rental car, Shibu Onsen, Dec 29 museums, and the snow
+        monkey tickets are listed in yen, with where the money is paid.
       </p>
 
       <section className="mt-6 rounded-xl border border-zinc-200 bg-white px-3.5 py-3.5">

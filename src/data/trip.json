@@ -769,27 +769,42 @@
       ]
     },
     {
+      "id": "mori",
+      "group": "tokyo",
+      "title": "Mori Art Museum",
+      "status": "locked",
+      "when": "29 Dec, around 14:00",
+      "detail": "Mariko Mori: All That Shines at Roppongi Hills. 8 adults, 4 orders, ¥18,400. QR codes appear on the museum ticket site on the day. Not changeable or refundable.",
+      "lines": [],
+      "links": [
+        {
+          "label": "Mori Art Museum exhibition page",
+          "url": "https://www.mori.art.museum/en/exhibitions/marikomori/"
+        },
+        {
+          "label": "Mori Art Museum on Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mori%20Art%20Museum%20Roppongi%20Hills"
+        }
+      ]
+    },
+    {
       "id": "teamlab",
       "group": "tokyo",
-      "title": "teamLab Planets or Borderless: pick one",
-      "status": "open",
-      "when": "29 Dec",
-      "detail": "Planets (Toyosu) is the water-walk museum, open through the end of 2027. Borderless is at Azabudai Hills. Timed tickets; buy ahead. Not booked.",
+      "title": "teamLab Borderless",
+      "status": "locked",
+      "when": "29 Dec, entry 18:30 to 19:00",
+      "detail": "Booked for 8 adults at Azabudai Hills Garden Plaza B, B1. Two orders, ¥38,400. Date and time can be changed up to 3 times, until 2 hours before entry.",
       "lines": [
-        "Planets or Borderless, not both."
+        "Show the tickets from the teamLab purchase-complete emails."
       ],
       "links": [
         {
-          "label": "teamLab Planets official",
-          "url": "https://www.teamlab.art/e/planets/"
-        },
-        {
-          "label": "Planets tickets",
-          "url": "https://teamlabplanets.dmm.com/en/ticket"
-        },
-        {
           "label": "teamLab Borderless official",
           "url": "https://www.teamlab.art/e/tokyo/"
+        },
+        {
+          "label": "Azabudai Hills Garden Plaza B on Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=teamLab%20Borderless%20Azabudai%20Hills%20Garden%20Plaza%20B"
         }
       ]
     },

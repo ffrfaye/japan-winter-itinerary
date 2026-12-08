@@ -5,6 +5,8 @@ const tickets = new Set([
   'shinkansen-asama-639-dec30',
   'shinkansen-asama-457-dec30',
   'shinkansen-kagayaki-530-jan5',
+  'teamlab-borderless-dec29',
+  'mori-art-museum',
 ])
 
 export function recordKind(id: string): RecordKind {
