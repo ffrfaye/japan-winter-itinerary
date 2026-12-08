@@ -1,5 +1,14 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
+import {
+  rentalCar,
+  returnTrain,
+  shibuHotel,
+  shinkansen,
+  shiroganeya,
+  snowMonkeys,
+  yen,
+} from '@/data/bookings'
 import { stays } from '@/data/stays'
 import { cn } from '@/lib/utils'
 
@@ -52,8 +61,8 @@ function money(value: number) {
 
 const perPerson = legs.map((leg) => round2(leg.total / leg.people))
 const lodgingPerPerson = round2(perPerson.reduce((sum, value) => sum + value, 0))
-const totalLow = round2(lodgingPerPerson + 1380 + 178 + 106 + 133)
-const totalHigh = round2(lodgingPerPerson + 1824 + 194 + 106 + 231)
+const totalLow = round2(lodgingPerPerson + 1380 + 178)
+const totalHigh = round2(lodgingPerPerson + 1824 + 194)
 
 const estimates = [
   {
@@ -66,15 +75,44 @@ const estimates = [
     amount: '$178 – $194',
     note: 'est. from Ryuoo / Shiga Kogen 2026–27 posted lift rates · 4 ski days at Ryuoo, Shiga Kogen, maybe Madarao.',
   },
+]
+
+const yenLines = [
+  ...shinkansen.trains.map((train) => ({
+    label: train.name,
+    amount: yen(train.yen),
+    note: `${train.detail} ${yen(train.each)} each. Booked. ${shinkansen.icCard}`,
+    badge: 'Booked',
+  })),
   {
-    label: 'Trains',
-    amount: '$106',
-    note: 'est. from JR reserved-seat fare · Tokyo to Nagano shinkansen round trip. Cars cover the local Nagano to Yamanouchi leg.',
+    label: returnTrain.name,
+    amount: yen(returnTrain.yen),
+    note: `${returnTrain.detail} ${yen(returnTrain.each)} each. Booked. ${shinkansen.icCard}`,
+    badge: 'Booked',
   },
   {
-    label: 'Rental cars',
-    amount: '$133 – $231',
-    note: 'est. from Times Car Rental high-season rates · 2–3 SUVs, 6 days, Nagano Station, split 10 ways.',
+    label: `${rentalCar.company} rental car`,
+    amount: yen(rentalCar.yen),
+    note: `${rentalCar.vehicle}. ${rentalCar.passengers} passengers. Pick up ${rentalCar.pickup}, return ${rentalCar.dropoff}, both at ${rentalCar.shop}. Paid at the counter. Free cancellation until ${rentalCar.cancelBy}. ${rentalCar.drivers}`,
+    badge: 'At the counter',
+  },
+  {
+    label: shiroganeya.name,
+    amount: yen(shiroganeya.yen),
+    note: `${shiroganeya.dates}. ${shiroganeya.guests}, ${shiroganeya.rooms}, ${shiroganeya.meals.toLowerCase()}. ${yen(shiroganeya.each)} each. ${shiroganeya.pay}.`,
+    badge: 'At the inn',
+  },
+  {
+    label: shibuHotel.name,
+    amount: yen(shibuHotel.yen),
+    note: `${shibuHotel.dates}. ${shibuHotel.guests}, ${shibuHotel.rooms}. ${yen(shibuHotel.each)} each. ${shibuHotel.pay}.`,
+    badge: 'At the hotel',
+  },
+  {
+    label: 'Snow monkey tickets',
+    amount: yen(snowMonkeys.yen),
+    note: `${snowMonkeys.tickets} for Jan 3. ${yen(snowMonkeys.each)} each. Booked.`,
+    badge: 'Booked',
   },
 ]
 
@@ -85,8 +123,9 @@ export function BudgetPage() {
     <div>
       <h2 className="text-2xl font-semibold tracking-tight">Budget</h2>
       <p className="mt-1.5 text-sm leading-snug text-zinc-500">
-        Per person, if you stay all three legs. Lodging is actual; the other lines are
-        estimates.
+        Per person, if you stay all three Airbnb legs. Those lodging totals are in
+        dollars. Trains, the rental car, Shibu Onsen, and the snow monkey tickets are
+        listed in yen, with where the money is paid.
       </p>
 
       <section className="mt-6 rounded-xl border border-zinc-200 bg-white px-3.5 py-3.5">
@@ -102,9 +141,9 @@ export function BudgetPage() {
           {money(totalLow)} – {money(totalHigh)}
         </p>
         <p className="mt-1.5 text-[12px] leading-snug text-zinc-500">
-          Lodging ({money(lodgingPerPerson)} actual) plus flights, lift tickets, trains,
-          and rental cars. The range is mostly flights (connecting vs nonstop) and 2 vs 3
-          cars.
+          Airbnb lodging ({money(lodgingPerPerson)} actual) plus flight and lift estimates.
+          The range is mostly connecting flights versus nonstop. Yen bookings are listed
+          separately and are not inside this dollar total.
         </p>
       </section>
 
@@ -193,6 +232,25 @@ export function BudgetPage() {
               })}
             </div>
           </article>
+          {yenLines.map((item) => (
+            <article
+              key={item.label}
+              className="border-b border-zinc-100 px-3.5 py-3 last:border-b-0"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <p className="text-sm font-semibold tracking-tight">{item.label}</p>
+                    <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-emerald-700 uppercase">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11px] leading-snug text-zinc-400">{item.note}</p>
+                </div>
+                <p className="shrink-0 text-sm font-semibold tabular-nums">{item.amount}</p>
+              </div>
+            </article>
+          ))}
           {estimates.map((item) => (
             <article
               key={item.label}

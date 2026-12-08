@@ -1,5 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { ArrowUpRight, BedDouble, ChevronDown, MapPin, PlaneLanding, PlaneTakeoff, Ticket, TrainFront, type LucideIcon } from 'lucide-react'
+import { BookingLinks } from '@/components/BookingLink'
+import { publicLinks, rentalCar, returnTrain, shinkansen, yen } from '@/data/bookings'
 import { stays, type StayId } from '@/data/stays'
 import { atlasStops } from '@/lib/atlas'
 import { formatFlightDate, landsInJapan, peopleLabel, tripStart, type FlightEntry } from '@/lib/flight-record'
@@ -98,18 +100,28 @@ function Transit({ arc, ...actions }: Props) {
   const { flights } = useFlights()
   const days = atlasStops.find(stop => stop.id === arc)!.days
   const events = flightsForArc(flights, arc, new Set(days.map(day => day.id)))
-  const train = trip.transport.train
   return (
     <div className="space-y-2">
-      {arc !== 'sumida' && <div>
-        <p className={titleClass}>{arc === 'ski' ? 'Tokyo / Ueno → Nagano or Iiyama' : 'Yomase → Tokyo'}</p>
+      {arc === 'ski' && <div className="space-y-1.5">
+        <p className={titleClass}>Tokyo to Nagano, Dec 30. Booked.</p>
+        {shinkansen.trains.map((train) => (
+          <p key={train.name} className={detailClass}>
+            {train.name}: {train.detail} {yen(train.yen)}.
+          </p>
+        ))}
+        <p className={detailClass}>{shinkansen.icCard}</p>
+        <BookingLinks links={[publicLinks.ekiNet, publicLinks.tokyoStation]} />
         <p className={detailClass}>
-          {days[0]?.short} · {arc === 'ski' ? 'Hakutaka train' : 'Midday return train'}
-          {train.status === 'open' && ' · Seats not booked'}
+          {rentalCar.company} pickup {rentalCar.pickup} at Nagano Station East Exit. {yen(rentalCar.yen)} paid at the counter.
         </p>
-        {arc === 'ski' && trip.transport.transfer.status === 'open' && (
-          <p className={detailClass}>Car transfer to Yomase pending.</p>
-        )}
+        <BookingLinks links={[publicLinks.jnet]} />
+      </div>}
+      {arc === 'kokoro' && <div className="space-y-1.5">
+        <p className={titleClass}>{returnTrain.name}, Jan 5. Booked.</p>
+        <p className={detailClass}>{returnTrain.detail} {yen(returnTrain.yen)}.</p>
+        <p className={detailClass}>After the {rentalCar.dropoff} car return at Nagano Station East Exit.</p>
+        <p className={detailClass}>{shinkansen.icCard}</p>
+        <BookingLinks links={[publicLinks.ekiNet, publicLinks.naganoStation]} />
       </div>}
       {events.length > 0 ? (
         <ul className="divide-y divide-zinc-300/50">

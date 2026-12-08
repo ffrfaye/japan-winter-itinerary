@@ -75,12 +75,12 @@ const chapters: Record<StayId, Pick<AtlasStop, 'path' | 'arcTitle' | 'name' | 'r
       },
       {
         id: 'jigokudani', name: 'Jigokudani', kind: 'spring', lat: mapPlaces.Jigokudani.lat, lng: mapPlaces.Jigokudani.lng,
-        detail: 'The Jan 2 rest-day outing follows the Yokoyu River into a steep valley below Shiga Kogen. Wild macaques gather around the hot springs here at roughly 850 m.',
+        detail: 'The Jan 3 visit is booked. The path follows the Yokoyu River into a steep valley below Shiga Kogen. Wild macaques gather around the hot springs here at roughly 850 m.',
         source: 'https://en.jigokudani-yaenkoen.co.jp/about/',
       },
       {
         id: 'madarao', name: 'Madarao', kind: 'ski', lat: 36.8525, lng: 138.2897,
-        detail: 'A Jan 3 alternative to Shiga Kogen. The wooded ski bowl sits below Mount Madarao, northwest of Yomase across the valley near Iiyama.',
+        detail: 'A possible ski day, not the Jan 3 plan. The wooded ski bowl sits below Mount Madarao, northwest of Yomase across the valley near Iiyama.',
         source: 'https://www.madarao.jp/en',
       },
     ],

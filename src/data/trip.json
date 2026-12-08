@@ -11,7 +11,7 @@
     "nightsBreakdown": "Tokyo 3 + Yomase 6 + Tokyo or other city 4 = 13",
     "tone": "Un-hectic. Anime fans. May bring ski gear.",
     "cityBase": "Tokyo only",
-    "airports": "Land 27 Dec NRT. Faye + Will booked UA837 (GSCT9K). Other tickets not booked.",
+    "airports": "Land 27 Dec NRT. Faye + Will booked UA837. Other tickets not booked.",
     "shareLine": "Sun 27 Dec 2026 – Sat 9 Jan 2027 · 13 nights · Tokyo + Yamanouchi",
     "lockedNote": "",
     "photoCredit": "Place photos: Wikimedia Commons. Tokyo from Roppongi Hills Mori Tower (Laitr Keiows). Nozawa Onsen Snow Resort (E-190). Jigokudani hot spring, 2005 (Yosemite). Yamato Cool TA-Q-BIN truck, 2016.",
@@ -202,7 +202,7 @@
         },
         {
           "title": "Logistics",
-          "detail": "Flights Faye + Will booked GSCT9K. Ski house booked HMCZA2Z53J. Tokyo lodging both ends and cars not booked.",
+          "detail": "Flights Faye + Will booked. Ski house booked HMCZA2Z53J. Tokyo lodging both ends and cars not booked.",
           "status": "locked"
         }
       ],
@@ -241,7 +241,7 @@
       "city": "Tokyo",
       "status": "recommended",
       "title": "Land NRT",
-      "summary": "Faye + Will UA837 · GSCT9K. Other arrivals not booked.",
+      "summary": "Faye + Will UA837 ·. Other arrivals not booked.",
       "blocks": [
         {
           "title": "Fun",
@@ -250,7 +250,7 @@
         },
         {
           "title": "Logistics",
-          "detail": "Faye + Will UA837 arrive NRT ~15:00 (GSCT9K). Other tickets not booked. Tokyo lodging TBD.",
+          "detail": "Faye + Will UA837 arrive NRT ~15:00. Other tickets not booked. Tokyo lodging TBD.",
           "status": "open"
         }
       ],
@@ -622,7 +622,7 @@
         },
         {
           "title": "Logistics",
-          "detail": "Faye + Will UA838 NRT 16:50 → SFO (GSCT9K). Other returns not booked.",
+          "detail": "Faye + Will UA838 NRT 16:50 → SFO. Other returns not booked.",
           "status": "locked"
         }
       ]
@@ -645,25 +645,25 @@
       "id": "tokyo-lodging",
       "status": "open",
       "title": "Tokyo lodging both ends",
-      "detail": "Booked. Sumida house 27–30 Dec and KOKORO INN in Asakusa 5–9 Jan. Join links are on the Lodging tab."
+      "detail": "Booked. Sumida house 27–30 Dec (8 adults) and KOKORO INN in Asakusa 5–9 Jan (8 adults). The night of 2 Jan is Shiroganeya and Shibu Hotel in Shibu Onsen. Join links for the Airbnb stays are on the Lodging tab."
     },
     {
       "id": "cars",
-      "status": "open",
+      "status": "locked",
       "title": "Cars and IDPs",
-      "detail": "1–2× 4WD with studless tires required for this base. Host parking free for 3 vehicles. IDP: 1949 Geneva Convention (AAA). Not booked."
+      "detail": "J-Net car booked through Tabirai. Pick up Dec 30 at 14:30 and return Jan 5 at 12:30 at Nagano Station East Exit. 4WD with snow tires, 3 passengers, ¥113,300 paid at the counter. Every driver needs a US driver's license, a 1949 Geneva International Driving Permit, and a passport."
     },
     {
       "id": "ghibli",
       "status": "locked",
       "title": "Ghibli Museum Mitaka: booked 6 Jan",
-      "detail": "Booked for Wed 6 Jan 2027 via GetYourGuide, run by Yummy Guide. English-speaking guide, about 1.5 hours, then free time. 9 adults. Entry time TBD (possible slots 10:00–16:00 JST). Meet outside the museum, 1-1-83 Shimorenjaku, Mitaka. Night at KOKORO INN, Asakusa. No confirmation code on this page."
+      "detail": "Booked for Wed 6 Jan 2027 via GetYourGuide, run by Yummy Guide. English-speaking guide, about 1.5 hours, then free time. 9 adults. Entry time TBD. Meet outside the museum entrance. The guide hands out tickets there. Bring a passport. Night at KOKORO INN, Asakusa."
     },
     {
       "id": "headcount-airport-gear",
       "status": "open",
       "title": "Other guests’ flights, ski bags",
-      "detail": "Land is 27 Dec NRT. Faye + Will booked GSCT9K (2 tickets). Other air tickets not booked. Who brings skis vs who rents is still open."
+      "detail": "Land is 27 Dec NRT. Faye + Will booked (2 tickets). Other air tickets not booked. Who brings skis vs who rents is still open."
     },
     {
       "id": "uverworld",
@@ -753,18 +753,18 @@
         "Possible entry slots: 10:00, 11:00, 12:00, 13:00, 14:00, 15:00, or 16:00 JST. They message the meeting time once confirmed.",
         "Meet outside the museum entrance, 1-1-83 Shimorenjaku, Mitaka, Tokyo 181-0013. No pickup. The tour ends at the museum.",
         "Asakusa to Mitaka by train is about 1 hour: JR Chuo line to Mitaka, then about a 15 min walk along Tamagawa Josui, or the community bus.",
-        "Bring a passport or ID matching the booking name, comfy shoes, and cash plus a card. The GetYourGuide QR is not the museum ticket; the guide hands out tickets at the meeting point.",
+        "The guide hands out tickets at the meeting point outside the entrance. Bring a passport or ID matching the booking name, comfy shoes, and cash plus a card.",
         "No food, drinks, or photos inside the museum.",
         "This is Mitaka, not Ghibli Park (Aichi)."
       ],
       "links": [
         {
-          "label": "Official tickets & calendar",
-          "url": "https://www.ghibli-museum.jp/en/tickets/"
+          "label": "Ghibli Museum official site",
+          "url": "https://www.ghibli-museum.jp/en/"
         },
         {
-          "label": "Lawson Ticket (l-tike via official English page)",
-          "url": "https://www.ghibli-museum.jp/en/tickets/"
+          "label": "Ghibli Museum entrance on Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ghibli%20Museum%201-1-83%20Shimorenjaku%20Mitaka"
         }
       ]
     },
@@ -890,40 +890,65 @@
       "id": "monkeys",
       "group": "nozawa",
       "title": "Snow monkeys",
-      "status": "open",
-      "when": "2 Jan · rest day",
-      "detail": "Drive from Yomase. Not booked.",
+      "status": "locked",
+      "when": "3 Jan",
+      "detail": "Jigokudani Snow Monkey Park. 10 adult web tickets booked, ¥8,800 total. Tickets are in Faye's email. Go straight to the entrance gate. Open 9am to 4pm. Arrive by 3:30pm. About a 30-minute walk in the snow from the parking area.",
       "lines": [
-        "Park gate Adult 18+ ~$5 (¥800).",
-        "Pair with Shibu / Yudanaka onsen."
+        "¥880 each."
       ],
       "links": [
         {
-          "label": "Park guide",
-          "url": "https://en.jigokudani-yaenkoen.co.jp/guide/"
+          "label": "Jigokudani Yaen-koen official site",
+          "url": "https://en.jigokudani-yaenkoen.co.jp/"
+        },
+        {
+          "label": "Kanbayashi parking and trailhead on Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8A%E6%9E%97%E6%B8%A9%E6%B3%89%20%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%A2%E3%83%B3%E3%82%AD%E3%83%BC%E3%83%91%E3%83%BC%E3%82%AF%E9%A7%90%E8%BB%8A%E5%A0%B4"
         }
       ]
     },
     {
       "id": "shibu",
       "group": "nozawa",
-      "title": "Shibu / Yudanaka onsen",
-      "status": "open",
-      "when": "2 Jan with monkeys, or another rest window",
-      "detail": "Onsen towns near Jigokudani. Cars from Yomase. Not booked.",
+      "title": "Shibu Onsen night",
+      "status": "locked",
+      "when": "2 Jan night, checkout 3 Jan",
+      "detail": "Shiroganeya for 8 adults, dinner and breakfast, ¥148,000 paid at the inn. Shibu Hotel for 2 guests, room only, ¥77,000 paid at the hotel. The group arrives in 2 cars.",
       "lines": [],
-      "links": []
+      "links": [
+        {
+          "label": "Shiroganeya official site",
+          "url": "https://shirokaneya.com/"
+        },
+        {
+          "label": "Shiroganeya on Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E7%99%BD%E9%8A%80%E5%B1%8B%E6%97%85%E9%A4%A8%20%E5%B1%B1%E3%83%8E%E5%86%85%E7%94%BA%E5%B9%B3%E7%A9%8F2054"
+        },
+        {
+          "label": "Shibu Hotel official site",
+          "url": "https://www.shibuhotel.com/"
+        },
+        {
+          "label": "Shibu Hotel on Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E3%83%9B%E3%83%86%E3%83%AB%20%E5%B1%B1%E3%83%8E%E5%86%85%E7%94%BA%E5%B9%B3%E7%A9%8F2173"
+        }
+      ]
     },
     {
       "id": "cars",
       "group": "nozawa",
       "title": "Cars · IDPs",
-      "status": "open",
-      "detail": "Required for this base. 1–2× 4WD studless. Host parking free for 3 vehicles. IDP: 1949 Geneva Convention (AAA). Not booked.",
+      "status": "locked",
+      "detail": "J-Net car booked through Tabirai. 4WD with snow tires, 3 passengers, ¥113,300 paid at the counter. Every driver needs a US driver's license, a 1949 Geneva International Driving Permit, and a passport.",
       "lines": [
-        "Working two-car estimate ¥232,100 / $1,457. Pickup Toyota Nagano shop. Not a hold."
+        "Pick up Dec 30 at 14:30 and return Jan 5 at 12:30, Nagano Station East Exit."
       ],
-      "links": []
+      "links": [
+        {
+          "label": "J-Net Nagano Station East Exit on Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=J-Net%20%E9%95%B7%E9%87%8E%E5%B8%82%E4%B8%83%E7%80%AC3%E7%95%AA%E5%9C%B013"
+        }
+      ]
     },
     {
       "id": "disney-usj",
@@ -1046,7 +1071,7 @@
         "id": "flight",
         "title": "Flight",
         "detail": "$1,400",
-        "note": "Working. Faye + Will booked GSCT9K ~$1,671 each. Other tickets not booked."
+        "note": "Working. Faye + Will booked ~$1,671 each. Other tickets not booked."
       },
       {
         "id": "tokyo-stay",
@@ -1093,7 +1118,7 @@
     },
     "train": {
       "status": "open",
-      "text": "Trains are a future option: no seats held. Hakutaka stops at Iiyama; Kagayaki skips it. Ski-week logistics are cars, not a village van.",
+      "text": "Dec 30 is booked: Asama 639 (Tokyo 12:32, Nagano 14:08, 3 adults, ¥25,950) and Asama 457 (Tokyo 12:52, Nagano 14:30, 2 adults, ¥17,300). Jan 5 is booked: Kagayaki 530 (Nagano 12:58, Tokyo 14:20, 5 adults, ¥43,250). Each rider links a transit IC card before boarding.",
       "links": [
         {
           "label": "JR-EAST Train Reservation",
@@ -1103,7 +1128,7 @@
     },
     "transfer": {
       "status": "open",
-      "text": "Cars required for the Yomase / Ryuo base. 1–2× 4WD studless. IDP: 1949 Geneva Convention. Host parking free for 3 vehicles. Not booked.",
+      "text": "J-Net rental car is booked through Tabirai. Pick up Dec 30 at 14:30 and return Jan 5 at 12:30, both at the Nagano Station East Exit shop. 4WD Impreza or Raize (J5 class) with snow tires, 3 passengers, ¥113,300 paid at the counter. Every driver needs a US driver's license, a 1949 Geneva International Driving Permit, and a passport.",
       "links": []
     }
   },
@@ -1152,14 +1177,14 @@
     {
       "id": "confirm-skeleton",
       "title": "Quiet Tokyo then AlpineCottage Ryuo",
-      "detail": "Land 27 Dec NRT. Quiet Tokyo 27–29 Dec (in 27, out 30) → AlpineCottage Ryuo 30 Dec after 15:00–5 Jan by 10:00 (HMCZA2Z53J) → last city 5–8 Jan (in 5, out 9) → fly 9 Jan. Faye + Will GSCT9K.",
+      "detail": "Land 27 Dec NRT. Quiet Tokyo 27–29 Dec (in 27, out 30) → AlpineCottage Ryuo 30 Dec after 15:00–5 Jan by 10:00 (HMCZA2Z53J) → last city 5–8 Jan (in 5, out 9) → fly 9 Jan. Faye + Will.",
       "status": "recommended",
       "priority": "now"
     },
     {
       "id": "airport",
       "title": "Land is 27 Dec NRT",
-      "detail": "Faye + Will booked UA837/UA838 (GSCT9K). Other air tickets not booked.",
+      "detail": "Faye + Will booked UA837/UA838. Other air tickets not booked.",
       "status": "recommended",
       "priority": "now"
     },

@@ -1,7 +1,7 @@
 /**
  * Booked stays, in date order.
  * Invite links, listing pages, guest counts, hosts, and times live here only.
- * Headcount is 8 / 10 / 9 people (Sumida, Alpine Cottage, KOKORO INN).
+ * Headcount is 8 / 10 / 8 people (Sumida, Alpine Cottage, KOKORO INN).
  */
 export const stays = {
   sumida: {
@@ -51,7 +51,7 @@ export const stays = {
     host: 'Alpine Cottage-MARU',
     invite: 'https://www.airbnb.com/l/PAKj2Brw',
     listing: 'https://www.airbnb.com/rooms/1536728419485230997',
-    note: 'Free parking for 3 cars',
+    note: 'Free parking for 3 cars. The night of 2 Jan is in Shibu Onsen, not at this house.',
     /** Yomase quarter, not the cottage door. The listing does not publish a street address. */
     lat: 36.78421,
     lng: 138.4342,
@@ -73,8 +73,8 @@ export const stays = {
     checkIn: 'after 4pm',
     checkOut: 'by 10am',
     nights: 4,
-    people: 9,
-    guests: '9 people',
+    people: 8,
+    guests: '8 adults',
     host: '千夏',
     invite: 'https://www.airbnb.com/l/HX0YVhIg',
     listing: 'https://www.airbnb.com/rooms/1584476764724908680',
